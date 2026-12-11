@@ -18,14 +18,14 @@ export default defineConfig({
   },
   build: {
     target: "es2022",
-    rollupOptions: {
+    rolldownOptions: {
       output: {
         // Perf: vendor deps (react/react-dom/@a2ui/react/zod) change far less often than ui/src/, so
         // splitting them into their own chunk lets Cloudflare's edge cache keep serving it unchanged
         // across most releases instead of invalidating everything (one hashed bundle) on every deploy.
-        // Vite 8's bundler (Rolldown) requires the function form — the plain-object shorthand throws.
-        manualChunks(id: string) {
-          if (/node_modules\/(?:react|react-dom|@a2ui\/react|zod)\//.test(id)) return "vendor";
+        // Rolldown's codeSplitting groups replace the deprecated rollupOptions + manualChunks pair.
+        codeSplitting: {
+          groups: [{ name: "vendor", test: /node_modules\/(?:react|react-dom|@a2ui\/react|zod)\// }],
         },
       },
     },
