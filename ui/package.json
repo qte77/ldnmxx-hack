@@ -28,7 +28,7 @@
   },
   "overrides": {
     "@a2ui/web_core": "^0.10.2",
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.1",
     "markdown-it": "^14.3.3",
     "zod": "$zod",
     "minimatch": "^11.0.1"
