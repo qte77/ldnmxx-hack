@@ -22,6 +22,13 @@ All notable changes are documented here (keep-a-changelog; hand-curated).
 
 ### Changed
 
+- `ui/src/agent/contract.ts`, `ui/vite.config.ts`: two options that typescript-eslint 8.74 reports
+  as `no-deprecated`, which failed lint on the grouped npm update. The three custom `.refine()`
+  messages use zod 4's `error` option instead of `message`, with the text unchanged; new tests in
+  `ui/tests/contract.test.ts` check that each message reaches the parse issues. The vendor chunk is
+  declared with `build.rolldownOptions.output.codeSplitting.groups` instead of `rollupOptions` and
+  `manualChunks`. Both replacements exist in vite 8.3.8, so the build output keeps the same chunks
+  (`vendor.js` is byte-identical).
 - Node 24 only: `ui/.nvmrc` and `worker/.nvmrc` are 24, the CI, D1-verify and Deploy workflows
   set up Node 24, and `engines.node` in `ui/` and `worker/` is `>=24.15` (with `engine-strict=true`,
   `npm ci` now needs Node 24.15 or later; `.nvmrc` says only 24, so check that the local 24.x is at
