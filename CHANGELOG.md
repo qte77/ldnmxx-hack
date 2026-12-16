@@ -22,6 +22,8 @@ All notable changes are documented here (keep-a-changelog; hand-curated).
 
 ### Changed
 
+- `AGENTS.md` is the only agent instruction file: the `CLAUDE.md` file that imported it is removed. Claude Code
+  loads `AGENTS.md` by itself from 2.1.277 on, and from 2.1.281 on in sessions with telemetry off
 - `ui/src/agent/contract.ts`, `ui/vite.config.ts`: two options that typescript-eslint 8.74 reports
   as `no-deprecated`, which failed lint on the grouped npm update. The three custom `.refine()`
   messages use zod 4's `error` option instead of `message`, with the text unchanged; new tests in

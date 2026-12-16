@@ -1,6 +1,6 @@
 # AGENTS.md — ldnmxx-hack
 
-Operating rules for agents (single source of truth; `CLAUDE.md` points here).
+Operating rules for agents (single source of truth).
 
 ## What this is
 
