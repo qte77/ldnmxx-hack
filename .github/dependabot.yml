@@ -3,13 +3,13 @@
 version: 2
 updates:
   - package-ecosystem: "npm"
-    directory: "/ui"
+    directories: ["/ui", "/worker"]
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     cooldown:
       default-days: 7
     groups:
-      # Security fixes get their OWN group — they bypass the weekly schedule/cooldown and land as one
+      # Security fixes get their OWN group — they bypass the monthly schedule/cooldown and land as one
       # bundled PR the moment an advisory lands, instead of one-PR-per-CVE (17 separate alerts across
       # worker/ alone, 2026-09). `update-types`/`dependency-type` aren't valid on a security-updates
       # group (Dependabot rejects the config) — `patterns` is the only filter it supports.
@@ -60,36 +60,13 @@ updates:
         versions: ["19.3.x"]
       - dependency-name: "react-dom"
         versions: ["19.3.x"]
-  - package-ecosystem: "npm"
-    directory: "/worker"
-    schedule:
-      interval: "weekly"
-    cooldown:
-      default-days: 7
-    groups:
-      npm-security:
-        applies-to: "security-updates"
-        patterns: ["*"]
-      npm:
-        applies-to: "version-updates"
-        patterns: ["*"]
-    labels: ["dependencies", "npm"]
-    commit-message:
-      prefix: "chore(deps)"
-    ignore:
       # wrangler@4 peer-pins @cloudflare/workers-types to ^4; the v5 major conflicts (ERESOLVE).
       - dependency-name: "@cloudflare/workers-types"
-        update-types: ["version-update:semver-major"]
-      # typescript-eslint can't parse TS 7 yet — worker+ui stay aligned on TS 6 (AGENTS.md gotcha).
-      - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]
-      # Same vitest-5 deferral as ui/'s ignore above — see that comment.
-      - dependency-name: "vitest"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     cooldown:
       default-days: 7
     groups:
