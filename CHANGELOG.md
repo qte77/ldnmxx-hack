@@ -22,6 +22,8 @@ All notable changes are documented here (keep-a-changelog; hand-curated).
 
 ### Changed
 
+- `.github/dependabot.yml`: version updates once a month instead of once a week. `ui/` and `worker/` share one npm entry, so their updates
+  arrive in one PR and the ignore rules of both apply to both
 - `AGENTS.md` is the only agent instruction file: the `CLAUDE.md` file that imported it is removed. Claude Code
   loads `AGENTS.md` by itself from 2.1.277 on, and from 2.1.281 on in sessions with telemetry off
 - `ui/src/agent/contract.ts`, `ui/vite.config.ts`: two options that typescript-eslint 8.74 reports
