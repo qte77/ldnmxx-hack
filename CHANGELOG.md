@@ -75,6 +75,10 @@ All notable changes are documented here (keep-a-changelog; hand-curated).
 
 ### Fixed
 
+- `tests/e2e/ui_sweep.py`: the live sweep waits until 4 s have passed since its previous ask. All
+  configs together send 33 asks from one address and the Worker allows 20 per 60 s, so fast runs got
+  HTTP 429 on a typed flow and failed. The limit itself is unchanged.
+
 - `scripts/provision_cf.sh`: every wrangler step now runs the version locked in
   `worker/package-lock.json` (`npm --prefix worker ci`, then `worker/node_modules/.bin/wrangler`) instead of
   `npx --yes wrangler`, so one deploy uses one reproducible wrangler (#392). Test:

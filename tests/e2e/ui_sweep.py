@@ -98,6 +98,20 @@ FLOWS = load_flows()
 # real break.
 RENDER_BUDGET_MS = 30000
 
+# Every ask is one POST to the Worker, which allows 20 per 60 s per address (worker/wrangler.toml,
+# RATE_LIMITER). All configs together send more than that from one runner, and an ask over the limit gets
+# HTTP 429 and renders nothing. With 4 s between asks, no 60 s window holds more than 16.
+ASK_GAP_S = 4.0
+last_ask = None
+
+
+def pace():
+    """Call right before each ask: sleep until ASK_GAP_S has passed since the previous one."""
+    global last_ask
+    if last_ask is not None:
+        time.sleep(max(0.0, last_ask + ASK_GAP_S - time.monotonic()))
+    last_ask = time.monotonic()
+
 
 def wait_for_markers(page, wanted, budget_ms=RENDER_BUDGET_MS):
     """Wait until every string in `wanted` is in the page text, up to `budget_ms`; return seconds."""
@@ -128,6 +142,7 @@ def run_typed_flow(page, out, tag, flow, shot_n):
     except Exception as e:
         print(f"    !! {name} fill: {e}")
         return False
+    pace()
     if not click(page, "Find it", t=3000):
         print(f"    !! {name}: CTA 'Find it' not found")
         return False
@@ -253,6 +268,7 @@ def first_answer_path(page, out, tag):
     if not choosing_area_changed_nothing(page):
         print("    !! first answer: choosing an area navigated or submitted (WCAG 3.2.2)")
         return False
+    pace()
     if not steps.tap("Sort My Care"):
         print("    !! first answer: 'Sort My Care' card not found")
         return False
@@ -339,6 +355,7 @@ def interactive_smoke(page, out, tag):
         """A CategoryCard/RecentChips button's accessible name is its title text alone (no Demo/
         sample-data badge on the 4 real usecases used here) — exact=True is safe. Needs the same
         ~8s settle as a typed flow, since it drives a real Worker run via submitPrompt's bypass path."""
+        pace()
         if not click(page, name, exact=True, t=3000):
             print(f"    !! '{name}' button not found")
             return False
