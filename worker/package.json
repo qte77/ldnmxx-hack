@@ -35,7 +35,7 @@
     "wrangler": "4.171.0"
   },
   "overrides": {
-    "vite": "8.3.3",
+    "vite": "8.3.7",
     "source-map-js": "1.2.2",
     "minimatch": "11.0.10"
   }
