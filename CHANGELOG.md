@@ -94,6 +94,8 @@ All notable changes are documented here (keep-a-changelog; hand-curated).
 
 ### Security
 
+- `worker/package.json` overrides: `vite` 8.3.3 -> 8.3.7 for the critical advisory GHSA-p4f5-76q4-ffq7
+  (Dependabot alert #109). Vite is dev-only here, pulled in by `vitest`, and is not part of the deployed Worker.
 - `ui/` and `worker/`: override the dev-only `minimatch` to 11.x (lock: 11.0.8) for GHSA-g3hv-75wg-m249
   (Dependabot alerts #96, #97). `eslint-plugin-sonarjs` still asks for `^10.2.6`, so an override is the fix;
   lint, typecheck and tests pass with it.
