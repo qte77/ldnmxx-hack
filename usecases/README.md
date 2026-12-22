@@ -16,7 +16,7 @@ no TS change. An unregistered `corpus` id is rejected at load time. A **match-sh
 mode + query exec + module (see `worker/src/scam/*`).
 
 **Contract:** each file is also a `workflow-definition/v1` (`qte77/protocols`) — the language-neutral
-envelope shared with the Python doc-workflows engine (`qte77/azure-doc-workflows`). The two engines only
+envelope shared with the Python doc-workflows engine. The two engines only
 have to agree on a non-empty `id` + ordered, non-empty `stages[].name`; everything else here (`title`,
 `render`, `stage.kind`, `stage.events`, `stage.exec`) is TS-engine-specific and layered on top by
 `assertUsecaseDef`. `worker/test/usecases.contract.test.ts` validates every file here against the
@@ -25,7 +25,7 @@ vendored schema (`worker/test/fixtures/contract/`, synced via `protocols/scripts
 `assertUsecaseDef` is **strict**: it rejects **unknown keys** at load (envelope `{id, title, render,
 stages}`, stage `{name, kind, events, exec, corpus}`), so a misspelled optional field fails loudly
 instead of being silently ignored. This is the TS engine's own strictness (adopting
-`azure-doc-workflows`' pydantic `extra="forbid"`); the *shared* `workflow-definition/v1` schema stays
+the Python engine's pydantic `extra="forbid"`); the *shared* `workflow-definition/v1` schema stays
 `additionalProperties:true` so cross-engine extras still pass — our usecases only carry TS fields.
 
 Schema (guarded at load):

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/qte77/protocols/main/schemas/workflow-definition/v1/workflow-definition.schema.json",
   "title": "Workflow Definition v1",
-  "description": "Language-neutral contract for a workflow/usecase definition, shared by the Python doc-workflows engine (qte77/azure-doc-workflows, pydantic Workflow/Stage) and the TypeScript Cloudflare Worker engine (qte77/ldnmxx-hack, UsecaseDef/StageDef). `id` and `stages[].name` are the only fields both engines must agree on; every other field is documented per-engine below and type-checked when present, but unrecognized keys are allowed so each engine can carry its own extras.",
+  "description": "Language-neutral contract for a workflow/usecase definition, shared by the Python engine (pydantic Workflow/Stage) and the TypeScript Cloudflare Worker engine (qte77/ldnmxx-hack, UsecaseDef/StageDef). `id` and `stages[].name` are the only fields both engines must agree on; every other field is documented per-engine below and type-checked when present, but unrecognized keys are allowed so each engine can carry its own extras.",
   "type": "object",
   "required": ["id", "stages"],
   "properties": {
@@ -59,7 +59,7 @@
         "cache_prefix": {
           "type": "array",
           "items": { "type": "string" },
-          "description": "Python engine only (Stage.cache_prefix). Ordered list of inputs forming the cached prompt prefix (azure-doc-workflows ADR-0006)."
+          "description": "Python engine only (Stage.cache_prefix). Ordered list of inputs forming the cached prompt prefix."
         },
         "rubric": {
           "type": "string",
@@ -85,7 +85,7 @@
       "$comment": "additionalProperties is deliberately true here too, for the same forward-compatibility reason as the envelope: documented keys above are type-checked when present, undocumented keys pass through unchecked."
     },
     "systemInstruction": {
-      "description": "Per-archetype task instruction for a generate stage. Python engine only (Stage.system, azure-doc-workflows ADR-0004). Either a single language-agnostic string, or an object keyed by language code (e.g. {\"en\": \"...\", \"de\": \"...\"}) for per-language system prompts (azure-doc-workflows#167).",
+      "description": "Per-archetype task instruction for a generate stage. Python engine only (Stage.system). Either a single language-agnostic string, or an object keyed by language code (e.g. {\"en\": \"...\", \"de\": \"...\"}) for per-language system prompts.",
       "oneOf": [
         { "type": "string", "minLength": 1 },
         {
@@ -115,7 +115,7 @@
       "additionalProperties": true
     },
     "output": {
-      "description": "Where/how the workflow's result surfaces. oneOf the Python doc-workflows shape or the TS worker shape - an engine only ever emits its own shape, so the two are mutually exclusive here.",
+      "description": "Where/how the workflow's result surfaces. oneOf the Python engine shape or the TS worker shape - an engine only ever emits its own shape, so the two are mutually exclusive here.",
       "oneOf": [
         { "$ref": "#/$defs/pythonOutput" },
         { "$ref": "#/$defs/tsOutput" }
@@ -132,7 +132,7 @@
           "description": "Requested rendered file formats, e.g. [\"md\", \"docx\", \"xlsx\"]."
         },
         "required_sections": {
-          "description": "Layer-1 structural gate (azure-doc-workflows ADR-0005). Either a flat language-agnostic list, or a {lang: [...]} map of per-output-language required section names.",
+          "description": "Layer-1 structural gate. Either a flat language-agnostic list, or a {lang: [...]} map of per-output-language required section names.",
           "oneOf": [
             { "type": "array", "items": { "type": "string" } },
             {

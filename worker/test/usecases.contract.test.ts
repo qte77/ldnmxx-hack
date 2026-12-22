@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import Ajv2020 from "ajv/dist/2020";
 import { assertUsecaseDef } from "../src/usecases";
 
-// Vendored from qte77/protocols@workflow-definition/v1.0.0 via scripts/sync.sh's layout (see
+// Vendored from qte77/protocols@workflow-definition/v1.0.1 via scripts/sync.sh's layout (see
 // worker/test/fixtures/contract/). Re-sync by re-running sync.sh at a newer tag, not by hand-editing here.
 const here = dirname(fileURLToPath(import.meta.url));
 const contractDir = join(here, "fixtures/contract");

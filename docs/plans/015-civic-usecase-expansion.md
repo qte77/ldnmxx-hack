@@ -115,7 +115,7 @@ unreleased work).
   advertises only the oldest VALID ISO date. H6 registry-derived `RENDER_MODES`/`STAGE_EXECS` unions (#143)
   — `tsc`-locked, not just test-locked. H7 e2e On It assert + video both orientations (#144).
 - ☑ **H-stream complete** — all five H items (H1–H7) are shipped; no H work remains open in 015.
-- ☑ **Estate contract alignment (cross-repo):** `qte77/qte77#162` updated, `azure-doc-workflows#288` +
+- ☑ **Estate contract alignment (cross-repo):** `qte77/qte77#162` updated, an issue in the Python engine's repo +
   `protocols#2` filed — the "share the contract" half; sibling repos' work, not this repo's flow.
 - ☑ **C · S5 deepest strictness — 4/5 shipped, 1 deferred; axe-core + `runs.jsonl` shipped.**
   `verbatimModuleSyntax` (#146) · `noPropertyAccessFromIndexSignature` (#147, 60-site bracket-notation
@@ -271,7 +271,7 @@ honest deterministic-mode HUD (`USAGE mode:demo`) — never advice, triage, or a
 ## Workstream H — engine hardening & cross-stack alignment
 
 A distinct theme from the civic W-stream (which broadens usecases + real data): H hardens the *engine
-itself* and aligns it with the sibling `qte77/azure-doc-workflows` (Python) — **patterns, never code; the
+itself* and aligns it with the sibling Python engine — **patterns, never code; the
 shared `workflow-definition/v1` contract is the only shared artifact.** Folded into 015 (not a separate
 plan) while 015 is open. Independent small PRs, each its own issue.
 
@@ -286,7 +286,7 @@ plan) while 015 is open. Independent small PRs, each its own issue.
 | H7 | e2e: assert On It + record video in both orientations (#130) | ☑ shipped (#144) |
 
 **Estate alignment (cross-repo; the "share the contract" half):** `qte77/qte77#162` (hub tracker,
-updated), `qte77/azure-doc-workflows#288` (reciprocal: commit their contract test + back-ref adopted
+updated), an issue in the Python engine's repo (reciprocal: commit their contract test + back-ref adopted
 patterns), `qte77/protocols#2` (evolve the contract: standardize/mark deferred fields; document
 local-strict consumers). These are the sibling repos' work — informational here.
 
