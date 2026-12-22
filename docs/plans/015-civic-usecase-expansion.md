@@ -109,7 +109,7 @@ unreleased work).
 - ☑ **`v1.1.0` tag pushed** (on `8286890`, the release commit).
 - ☑ **Workstream H (engine hardening & cross-stack alignment) — FULLY SHIPPED (5/5), folded into the 015
   plan.** H1 dropped the GitHub Models tier (#127/#132, it retired 2026-07-30); H2 strict usecase schema —
-  reject unknown keys at load (#133/#136), adopting azure `extra="forbid"`. H3/H4 transient-vs-fatal
+  reject unknown keys at load (#133/#136), adopting the Python engine's `extra="forbid"`. H3/H4 transient-vs-fatal
   model-error taxonomy + one bounded retry (#141) — `callModelTool` retries once on `{429,500,502,503,504}`,
   fails fast on the rest (401/407/404/410/451). H5 `asOf` date validation (#142) — `worker/src/dates.ts`
   advertises only the oldest VALID ISO date. H6 registry-derived `RENDER_MODES`/`STAGE_EXECS` unions (#143)
@@ -278,9 +278,9 @@ plan) while 015 is open. Independent small PRs, each its own issue.
 | H | Item | Status |
 |---|---|---|
 | H1 | Drop the GitHub Models free tier (#127) — retired 2026-07-30 | ☑ shipped (#132) |
-| H2 | Strict usecase schema — reject unknown keys at load (#133), adopt azure `extra="forbid"` | ☑ shipped (#136) |
-| H3 | Transient-vs-fatal model-error taxonomy (#134) — align azure `core/errors`; **reuse `polyfetch-scrape`'s typed taxonomy** | ☑ shipped (#141) |
-| H4 | One bounded retry on transient errors (#135) — align azure `core/providers` + `polyfetch retry.py`; lands in `callModelTool` (covers keyed + free), transient set `{429,500,502,503,504}` | ☑ shipped (#141) |
+| H2 | Strict usecase schema — reject unknown keys at load (#133), adopt the Python engine's `extra="forbid"` | ☑ shipped (#136) |
+| H3 | Transient-vs-fatal model-error taxonomy (#134) — align with the Python engine's error types; **reuse `polyfetch-scrape`'s typed taxonomy** | ☑ shipped (#141) |
+| H4 | One bounded retry on transient errors (#135) — align with the Python engine's provider retry + `polyfetch retry.py`; lands in `callModelTool` (covers keyed + free), transient set `{429,500,502,503,504}` | ☑ shipped (#141) |
 | H5 | Validate the `asOf` date format (#128) — a trust claim; fix **before W4** ingest exists | ☑ shipped (#142) |
 | H6 | Derive `RENDER_MODES`/`STAGE_EXECS` from registry keys (#129) — closes ADR-0001's known "two sources of truth" minus | ☑ shipped (#143) |
 | H7 | e2e: assert On It + record video in both orientations (#130) | ☑ shipped (#144) |

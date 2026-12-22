@@ -16,7 +16,7 @@ no TS change. An unregistered `corpus` id is rejected at load time. A **match-sh
 mode + query exec + module (see `worker/src/scam/*`).
 
 **Contract:** each file is also a `workflow-definition/v1` (`qte77/protocols`) — the language-neutral
-envelope shared with the Python doc-workflows engine. The two engines only
+envelope shared with the Python engine. The two engines only
 have to agree on a non-empty `id` + ordered, non-empty `stages[].name`; everything else here (`title`,
 `render`, `stage.kind`, `stage.events`, `stage.exec`) is TS-engine-specific and layered on top by
 `assertUsecaseDef`. `worker/test/usecases.contract.test.ts` validates every file here against the

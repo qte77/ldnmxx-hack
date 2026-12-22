@@ -59,7 +59,7 @@ Arize span (`run`/`plan`/`query`/`render`). See **Sort My Care** below and ADR
 
 **Shared contract:** `id` + `stages[].name` (this schema's `span` field, renamed) is also the
 `workflow-definition/v1` envelope published by `qte77/protocols` and consumed by the sibling Python
-doc-workflows engine — see `usecases/README.md`. The per-run `USAGE` event
+engine — see `usecases/README.md`. The per-run `USAGE` event
 (mode/model/tokens; see `docs/architecture.md`'s HUD status bar section) is a **B-local SSE extension**: it
 rides the same stream as the stage/render events but is not part of the shared workflow-definition
 contract, which only describes the static stage choreography, not the runtime event stream.
