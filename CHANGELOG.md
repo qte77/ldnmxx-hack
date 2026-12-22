@@ -22,6 +22,9 @@ All notable changes are documented here (keep-a-changelog; hand-curated).
 
 ### Changed
 
+- Contract fixtures: the vendored `workflow-definition/v1` schema now comes from protocols tag
+  `workflow-definition/v1.0.1` (descriptions only, no schema change). Comments and docs refer to the
+  sibling engine as "the Python engine".
 - `.github/dependabot.yml`: version updates once a month instead of once a week. `ui/` and `worker/` share one npm entry, so their updates
   arrive in one PR and the ignore rules of both apply to both
 - `AGENTS.md` is the only agent instruction file: the `CLAUDE.md` file that imported it is removed. Claude Code
@@ -812,8 +815,8 @@ deploy + live tier3-sweep verified (axe 0/0 across 3 theme variants × light/dar
 - **Engine: strict usecase schema at load (#133)** — `assertUsecaseDef` now rejects **unknown keys**
   (envelope `{id, title, render, stages}`, stage `{name, kind, events, exec, corpus}`), so a misspelled
   optional field — e.g. `exex` — fails loudly at load instead of being silently dropped (which would
-  quietly play canned events instead of running the query). Adopts `azure-doc-workflows`' pydantic
-  `extra="forbid"` (their ADR-0012) as a *pattern*, reimplemented in idiomatic TS with no dependency; the
+  quietly play canned events instead of running the query). Adopts the Python engine's pydantic
+  `extra="forbid"` as a *pattern*, reimplemented in idiomatic TS with no dependency; the
   shared `workflow-definition/v1` schema stays `additionalProperties:true` so cross-engine extras pass.
   134 tests green.
 - **Chain: dropped the GitHub Models tier (#127)** — the third keyless free provider

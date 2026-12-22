@@ -72,7 +72,7 @@ export interface ToolSpec<T> {
 // fatal — fail fast with one concise warn (401/407 auth, 404/410 gone, 451 legal, …).
 const TRANSIENT_STATUSES = new Set([429, 500, 502, 503, 504]);
 
-// A short human label for an HTTP status, so the fallback warn says WHY (aligns azure core/errors +
+// A short human label for an HTTP status, so the fallback warn says WHY (aligns with the Python engine's error types +
 // polyfetch-scrape's typed taxonomy). Used in the single console.warn — never surfaced to the user.
 export function describeModelStatus(status: number): string {
   if (status === 429) return "rate-limited";

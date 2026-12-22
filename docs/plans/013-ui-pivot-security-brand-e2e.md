@@ -148,7 +148,7 @@ keyed/free/stub server-side). Then:
 
 ## B. Console-gate — fuller dev-mode (civic-clean default) · `feat/dev-mode-gate`
 Civic default = **prompt + Run + A2UI surface only**; dev-mode reveals AG-UI console + Catalog/⚙Key/Demo-Live.
-(`claude-azure-workflows-gui` reference is Streamlit → conceptual only; implement React equivalents.)
+(The Python engine's reference UI is Streamlit → conceptual only; implement React equivalents.)
 - **New `ui/src/devmode.ts` (pure, tested):** `matchesToggle(e)` (`e.ctrlKey && (e.key==='k'||e.key==='i')`),
   `readDevMode()`/`writeDevMode()` (localStorage `qte77-dev` + `?dev=1` — mirror `ui/index.html:4-19` theme trick).
 - **Delete (not gate) the dev-demo dead weight:** `◫ Catalog` → remove `CatalogViewer` (App.tsx:173) +

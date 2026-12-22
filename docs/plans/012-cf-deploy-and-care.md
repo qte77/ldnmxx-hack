@@ -154,7 +154,7 @@ allowedIds)` `:49-65` — reject-invented-ids validator pattern; `renderTool.ts`
 `docs/deploy-cloudflare.md`.
 
 **Family / reuse**: contract SSOT `/workspaces/qte77/protocols` (`workflow-definition/v1`); Python peer
-`/workspaces/qte77/claude-azure-workflows-gui` (`src/doc_workflows/core/runner.py` looks up stages **by name**);
+(the Python engine, whose runner looks up stages **by name**);
 render base `/workspaces/qte77/agenthud-agui-a2ui` (no workflow contract — render only); deploy scripts base
 an earlier private project's deploy scripts. **No shared TS types package** — vendor the schema, ajv-validate.
 

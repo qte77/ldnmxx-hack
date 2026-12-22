@@ -91,7 +91,7 @@ const isArray = (v: unknown): v is unknown[] => Array.isArray(v);
 
 // Reject unknown keys so a misspelled OPTIONAL field (e.g. `exex` — which would otherwise leave `exec`
 // undefined and silently play canned events instead of running the query) fails loudly at load. This is
-// the TS engine's OWN strictness — adopting azure-doc-workflows' pydantic extra="forbid" (their ADR-0012).
+// the TS engine's OWN strictness — adopting the Python engine's pydantic extra="forbid".
 // The SHARED workflow-definition/v1 schema stays additionalProperties:true so cross-engine extras pass;
 // our own usecases only ever carry TS fields, so forbidding unknown keys here can't reject a valid one.
 function assertNoUnknownKeys(id: string, label: string, obj: object, allowed: readonly string[]): void {

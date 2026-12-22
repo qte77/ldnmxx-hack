@@ -63,7 +63,7 @@ describe("usecases guard", () => {
     expect(() => assertUsecaseDef(corpusDef())).toThrow(/query_corpus/);
   });
 
-  // Strict schema at load (adopting azure-doc-workflows' extra="forbid", their ADR-0012): a misspelled
+  // Strict schema at load (adopting the Python engine's extra="forbid"): a misspelled
   // OPTIONAL key would otherwise be silently dropped — e.g. "exex" leaves exec undefined, so the stage
   // quietly plays canned events instead of running its query. Reject unknown keys instead.
   it("rejects an unknown top-level key", () => {

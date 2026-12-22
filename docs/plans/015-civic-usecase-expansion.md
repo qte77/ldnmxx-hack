@@ -109,13 +109,13 @@ unreleased work).
 - ☑ **`v1.1.0` tag pushed** (on `8286890`, the release commit).
 - ☑ **Workstream H (engine hardening & cross-stack alignment) — FULLY SHIPPED (5/5), folded into the 015
   plan.** H1 dropped the GitHub Models tier (#127/#132, it retired 2026-07-30); H2 strict usecase schema —
-  reject unknown keys at load (#133/#136), adopting azure `extra="forbid"`. H3/H4 transient-vs-fatal
+  reject unknown keys at load (#133/#136), adopting the Python engine's `extra="forbid"`. H3/H4 transient-vs-fatal
   model-error taxonomy + one bounded retry (#141) — `callModelTool` retries once on `{429,500,502,503,504}`,
   fails fast on the rest (401/407/404/410/451). H5 `asOf` date validation (#142) — `worker/src/dates.ts`
   advertises only the oldest VALID ISO date. H6 registry-derived `RENDER_MODES`/`STAGE_EXECS` unions (#143)
   — `tsc`-locked, not just test-locked. H7 e2e On It assert + video both orientations (#144).
 - ☑ **H-stream complete** — all five H items (H1–H7) are shipped; no H work remains open in 015.
-- ☑ **Estate contract alignment (cross-repo):** `qte77/qte77#162` updated, `azure-doc-workflows#288` +
+- ☑ **Estate contract alignment (cross-repo):** `qte77/qte77#162` updated, an issue in the Python engine's repo +
   `protocols#2` filed — the "share the contract" half; sibling repos' work, not this repo's flow.
 - ☑ **C · S5 deepest strictness — 4/5 shipped, 1 deferred; axe-core + `runs.jsonl` shipped.**
   `verbatimModuleSyntax` (#146) · `noPropertyAccessFromIndexSignature` (#147, 60-site bracket-notation
@@ -271,22 +271,22 @@ honest deterministic-mode HUD (`USAGE mode:demo`) — never advice, triage, or a
 ## Workstream H — engine hardening & cross-stack alignment
 
 A distinct theme from the civic W-stream (which broadens usecases + real data): H hardens the *engine
-itself* and aligns it with the sibling `qte77/azure-doc-workflows` (Python) — **patterns, never code; the
+itself* and aligns it with the sibling Python engine — **patterns, never code; the
 shared `workflow-definition/v1` contract is the only shared artifact.** Folded into 015 (not a separate
 plan) while 015 is open. Independent small PRs, each its own issue.
 
 | H | Item | Status |
 |---|---|---|
 | H1 | Drop the GitHub Models free tier (#127) — retired 2026-07-30 | ☑ shipped (#132) |
-| H2 | Strict usecase schema — reject unknown keys at load (#133), adopt azure `extra="forbid"` | ☑ shipped (#136) |
-| H3 | Transient-vs-fatal model-error taxonomy (#134) — align azure `core/errors`; **reuse `polyfetch-scrape`'s typed taxonomy** | ☑ shipped (#141) |
-| H4 | One bounded retry on transient errors (#135) — align azure `core/providers` + `polyfetch retry.py`; lands in `callModelTool` (covers keyed + free), transient set `{429,500,502,503,504}` | ☑ shipped (#141) |
+| H2 | Strict usecase schema — reject unknown keys at load (#133), adopt the Python engine's `extra="forbid"` | ☑ shipped (#136) |
+| H3 | Transient-vs-fatal model-error taxonomy (#134) — align with the Python engine's error types; **reuse `polyfetch-scrape`'s typed taxonomy** | ☑ shipped (#141) |
+| H4 | One bounded retry on transient errors (#135) — align with the Python engine's provider retry + `polyfetch retry.py`; lands in `callModelTool` (covers keyed + free), transient set `{429,500,502,503,504}` | ☑ shipped (#141) |
 | H5 | Validate the `asOf` date format (#128) — a trust claim; fix **before W4** ingest exists | ☑ shipped (#142) |
 | H6 | Derive `RENDER_MODES`/`STAGE_EXECS` from registry keys (#129) — closes ADR-0001's known "two sources of truth" minus | ☑ shipped (#143) |
 | H7 | e2e: assert On It + record video in both orientations (#130) | ☑ shipped (#144) |
 
 **Estate alignment (cross-repo; the "share the contract" half):** `qte77/qte77#162` (hub tracker,
-updated), `qte77/azure-doc-workflows#288` (reciprocal: commit their contract test + back-ref adopted
+updated), an issue in the Python engine's repo (reciprocal: commit their contract test + back-ref adopted
 patterns), `qte77/protocols#2` (evolve the contract: standardize/mark deferred fields; document
 local-strict consumers). These are the sibling repos' work — informational here.
 
