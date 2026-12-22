@@ -22,9 +22,10 @@ All notable changes are documented here (keep-a-changelog; hand-curated).
 
 ### Changed
 
-- Contract fixtures: the vendored `workflow-definition/v1` schema now comes from protocols tag
-  `workflow-definition/v1.0.1` (descriptions only, no schema change). Comments and docs refer to the
-  sibling engine as "the Python engine".
+- Contract fixtures: the vendored `workflow-definition/v1` schema and fixtures now come from protocols tag
+  `workflow-definition/v1.0.2` (descriptions only, no schema change; the Python consumer's valid fixture is
+  renamed to `valid/image-triage.json`, matching its `id`). Comments and docs refer to the sibling engine as
+  "the Python engine".
 - `.github/dependabot.yml`: version updates once a month instead of once a week. `ui/` and `worker/` share one npm entry, so their updates
   arrive in one PR and the ignore rules of both apply to both
 - `AGENTS.md` is the only agent instruction file: the `CLAUDE.md` file that imported it is removed. Claude Code
