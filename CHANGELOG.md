@@ -104,6 +104,11 @@ All notable changes are documented here (keep-a-changelog; hand-curated).
 
 ### Security
 
+- `ui/` and `worker/` (dev-only): `cross-spawn` 7.0.6 -> 7.1.2 (Dependabot alerts #103, #105, #106)
+  and `minimatch` 11.0.8 -> 11.0.10 (alerts #100, #101). The `worker` `minimatch` override moves from
+  11.0.8 to 11.0.10 (#410).
+- `ui`: `dompurify` 3.4.17 -> 3.5.1 through Dependabot's npm-security group; the `ui/package.json`
+  override is now ^3.5.1 (#404).
 - `worker/package.json` overrides: `vite` 8.3.3 -> 8.3.7 for the critical advisory GHSA-p4f5-76q4-ffq7
   (Dependabot alert #109). Vite is dev-only here, pulled in by `vitest`, and is not part of the deployed Worker.
 - `ui/` and `worker/`: override the dev-only `minimatch` to 11.x (lock: 11.0.8) for GHSA-g3hv-75wg-m249
