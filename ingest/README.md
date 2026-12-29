@@ -22,7 +22,7 @@ Run it by hand with `python ingest/seed.py --out <dir>`. `--out` is where the ar
 | postcodes.io bulk (OGL, GB-only — **never BT/NI**) | `parse_postcodes` | `postcodes.json` | `postcodes` gazetteer (P1) |
 | Historic England NHLE ArcGIS GeoJSON (OGL) | `parse_nhle` | `nhle.json` | Wander (P2) |
 | OS Open Greenspace GeoJSON (OGL) | `parse_greenspace` | `greenspace.json` | Wander (P2) |
-| CQC Syndication `/locations` (OGL, `partnerCode=sortmy-london`) | `parse_cqc` | `cqc.json` | Care (P3) |
+| CQC care directory CSV (OGL) | `parse_cqc_directory` | `cqc.json` | Care (P3) |
 | FHRS establishments (OGL, show inspection date) | `parse_fhrs` | `fhrs.json` | Food Hygiene (P4) |
 
 Corpus artifacts are arrays of the frozen `CorpusRecord` shape (`worker/src/corpus/contract.ts`);

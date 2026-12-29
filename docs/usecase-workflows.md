@@ -1,7 +1,7 @@
 # Use-case workflows
 
 What each workflow does, and how to add one. The Worker's `runUsecase` interpreter plays them all through
-`POST /run?usecase=<id>` and renders built-in A2UI cards. The file format is described in
+`POST /api/run?usecase=<id>` and renders built-in A2UI cards. The file format is described in
 [`usecases/README.md`](../usecases/README.md); the engine is in [architecture](architecture.md).
 
 Each stage plays its events over SSE and records one trace span. The last step is chosen by `render.mode`; prompts,
@@ -11,8 +11,14 @@ card builders and model calls stay in the Worker's code, not in the JSON.
 
 A "nearest places" workflow needs no engine change:
 
-1. **Data:** add a small sample under `data/<workflow>/`. For real data, add a parser in `ingest/` and a D1 view in
-   `worker/migrations/`. Check the licence first (`redistribute_ok` in `data/sources.json`).
+1. **Data:** add a small sample under `data/<workflow>/`. Check the licence first (`redistribute_ok` in
+   `data/sources.json`); no code checks it for you. Real data also needs all of these, or visitors keep getting
+   the sample without an error:
+   - a parser in `ingest/parsers.py` and its fetch in `ingest/seed.py`
+   - a D1 table and view in `worker/migrations/`
+   - an `INGEST_TARGETS` entry in `worker/src/corpus/ingest.ts`
+   - `VIEW_SQL` and `VIEW_META_KEYS` entries in `worker/src/corpus/source.ts`
+   - `d1View` in the registry entry from step 2
 2. **Corpus:** add an entry to `worker/src/corpus/registry.ts` with the records, postcodes, labels, attribution and the
    official link. The link belongs here, in reviewed code.
 3. **Workflow file:** add `usecases/<id>.json` with `"render": { "mode": "corpus" }` and a tool stage with
@@ -30,8 +36,8 @@ Python engine.
 
 ## Founder's Copilot (model-backed demo)
 
-**User:** an early-stage London founder. **Data:** sample grants in `data/demo/opportunities.sample.json`. Reached only
-through `?usecase=founders-copilot`; the router never picks it.
+**User:** an early-stage London founder. **Data:** sample grants in `data/demo/opportunities.sample.json`. Opened
+from its home-page card or `?usecase=founders-copilot`; the router never picks it.
 
 | Stage | What it does |
 |---|---|
@@ -39,6 +45,8 @@ through `?usecase=founders-copilot`; the router never picks it.
 | `search_opportunities` | A model ranks the sample grants, with an eligibility check first |
 | `incorporate` | Adds a fixed card of verified GOV.UK and Companies House links; it files nothing |
 | render | A model lays out the grant cards |
+
+With a visitor's own key, only the render calls a model; the two model stages play their fixed events.
 
 When no model answers, each model stage plays its fixed events and the render uses fixed cards. The run then reports
 `STUB · fell back`. `?demo=1` asks for the fixed version on purpose.
@@ -49,7 +57,7 @@ When no model answers, each model stage plays its fixed events and the render us
 ## Sort My Route (fixed demo)
 
 **User:** a Londoner who needs a step-free route. Today it always shows the same example route
-(`buildRouteCards()`), and only through `?usecase=sort-my-route`.
+(`buildRouteCards()`). It opens from its home-page card or `?usecase=sort-my-route`; the router never picks it.
 
 **Not built:** postcode lookup, live Transport for London journeys, a map and voice input.
 
@@ -59,16 +67,16 @@ When no model answers, each model stage plays its fixed events and the render us
 community pharmacies, because the Care Quality Commission does not register them.
 
 ```text
-POST /run?usecase=sort-my-care   (prompt: a postcode, e.g. "SW9 9SL")
+POST /api/run?usecase=sort-my-care   (prompt: a postcode, e.g. "SW9 9SL")
   plan (read the postcode)
     → query_corpus (corpus = care) → nearest records, no outside request
-      → render: cards with distance, reason, official link, data date and disclaimer
+      → render: cards with distance, reason, official link, date (not for Wander) and disclaimer
 ```
 
 - **Query:** `worker/src/corpus/query.ts` checks and normalises the postcode, then finds the nearest records in the D1
   store. If D1 is missing, failing or empty, it uses the bundled sample.
-- **Render:** `worker/src/corpus/render.ts` builds a summary card with the data date, one card per record, and a
-  disclaimer. The official link is written by hand in the registry, never generated.
+- **Render:** `worker/src/corpus/render.ts` builds a summary card, one card per record, and a disclaimer. Care
+  shows the data date and food hygiene the inspection date; Wander shows none. The official link is written by hand in the registry, never generated.
 - **Honesty:** the run reports `DEMO · deterministic`, because no model is involved. The cards signpost; they never
   triage or judge.
 

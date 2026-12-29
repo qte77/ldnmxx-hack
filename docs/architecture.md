@@ -2,7 +2,7 @@
 
 ## One core, three seams
 
-One `POST /run?usecase=<id>` endpoint → a small `runUsecase` interpreter (plan → tool → render) → A2UI cards.
+One `POST /api/run?usecase=<id>` endpoint → a small `runUsecase` interpreter (plan → tool → render) → A2UI cards.
 The SPA has a two-tab shell (Home and Settings). A free-text question on Home is routed to a workflow
 ([ADR 0004](adr/0004-query-driven-auto-routing.md)); `?usecase=` skips the router for deep links.
 
@@ -19,13 +19,14 @@ deterministic queries are looked up **by name** in the `worker/src/workflows.ts`
 | `route` | Sort My Route | Always the same fixed example |
 
 **Corpus workflows** share one query and one render, both generic over a corpus id. The path is
-`shared/sanitize.ts` → `worker/src/geo.ts` → `worker/src/corpus/*`. A new one needs data, a
-`corpus/registry.ts` entry and a JSON file; an unregistered corpus id is rejected at startup.
+`shared/sanitize.ts` → `worker/src/geo.ts` → `worker/src/corpus/*`. A new one needs data,
+registry entries and a JSON file; an unregistered corpus id is rejected at startup.
 [Use-case workflows](usecase-workflows.md) has the steps.
 
 - **Store:** a corpus with a `d1View` reads Cloudflare D1 ([ADR 0002](adr/0002-real-data-store.md)). It falls back to
   the bundled sample when D1 is unbound, failing or not yet filled.
-- **Licence gate:** only data whose licence allows it is stored and served (`redistribute_ok` in `data/sources.json`).
+- **Licences:** a person checks each licence before a source is added (`redistribute_ok` in `data/sources.json`). The
+  code does not read that field; the daily swap checks only that attribution text exists, not the licence itself.
 - **Bounded reads:** the query reads a box around the visitor using a `(lat, lng)` index, and widens the box when it
   finds too few results.
 
@@ -52,7 +53,7 @@ user input → SPA useAgentSSE ──POST /api/run  (prompt in body; ?usecase= o
 
 Out of band, on a schedule:
    weekly ingest.yml → ingest/seed.py → five open sources → files on the `corpus-data` release
-   → daily Worker cron (04:47 UTC) → D1 shadow table → checks (row count, licence) → swap → corpus_meta date
+   → daily Worker cron (04:47 UTC) → D1 shadow table → checks (row count, attribution) → swap → corpus_meta date
 ```
 
 The sources and their files are listed in [`ingest/README.md`](../ingest/README.md).
@@ -67,11 +68,12 @@ router never picks them.
 optional; it is sent to the Worker as an `Authorization` header and used there. `tests/e2e/ui_sweep.py` fails if any
 request reaches a model host.
 
-**Developer view.** The event log and the key panel stay hidden until `?dev=1` or `Ctrl+K`, remembered in
-`localStorage["qte77-dev"]`.
+**Developer view.** The event log and the key panel stay hidden until `?dev=1`, `Ctrl+K` or `Ctrl+I`, remembered in
+`localStorage["qte77-dev"]`. `?dev=0` hides them again.
 
 **Model stages.** A stage with `exec` set to `assess_stage` or `search_opportunities` runs a forced tool call through
-the same provider chain as the render, and streams the model's reasoning. If it fails, the stage plays its fixed events.
+the same provider chain as the render, and streams the model's reasoning. If it fails, or the visitor
+uses their own key, the stage plays its fixed events.
 
 **Status chip.** Each run ends with one `USAGE` event. In the developer view a chip shows what actually happened:
 `LIVE · <model> · ~N tok`, `DEMO · deterministic` or `STUB · fell back`.

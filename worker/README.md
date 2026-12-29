@@ -22,7 +22,7 @@ OTLP export when `ARIZE_API_KEY`+`ARIZE_SPACE_ID` are set).
 [architecture](../docs/architecture.md); how to add one is in
 [use-case workflows](../docs/usecase-workflows.md).
 
-**Run:** `npm run dev` (or `make dev_worker`); tests via `npm run test` (plain-vitest `worker.fetch()`);
+**Run:** `npm run dev` (or `make dev_worker`); live logs: `npm run tail`; tests via `npm run test` (plain-vitest `worker.fetch()`);
 lint via `npm run lint` (strictTypeChecked, matching `ui/`).
 
 **Switches:** `?demo=1` forces the keyless stub even with a model key present; BYOK via

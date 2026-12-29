@@ -3,7 +3,7 @@
 Each JSON file defines one workflow's plan→tool→render **stage choreography**,
 read at runtime by the small `runUsecase` interpreter in `worker/src/worker.ts` (loaded + guarded by
 `worker/src/usecases.ts`). Selected by the `?usecase=<id>` query param — **swapping/adding a JSON swaps
-the app**, same engine, same `/run` endpoint.
+the app**, same engine, same `/api/run` endpoint.
 
 Render implementations (prompts, card builders, the model call) stay in code, referenced by
 `render.mode` (`founders` = model-generated grant cards with stub fallback · `route` = the canned
@@ -22,8 +22,8 @@ have to agree on a non-empty `id` + ordered, non-empty `stages[].name`; everythi
 `assertUsecaseDef`. `worker/test/usecases.contract.test.ts` validates every file here against the
 vendored schema (`worker/test/fixtures/contract/`, synced via `protocols/scripts/sync.sh`).
 
-`assertUsecaseDef` is **strict**: it rejects **unknown keys** at load (envelope `{id, title, render,
-stages}`, stage `{name, kind, events, exec, corpus}`), so a misspelled optional field fails loudly
+`assertUsecaseDef` is **strict**: it rejects **unknown keys** at load (the allowed
+keys are listed in `worker/src/usecases.ts`; stage `{name, kind, events, exec, corpus}`), so a misspelled optional field fails loudly
 instead of being silently ignored. This is the TS engine's own strictness (adopting
 the Python engine's pydantic `extra="forbid"`); the *shared* `workflow-definition/v1` schema stays
 `additionalProperties:true` so cross-engine extras still pass — our usecases only carry TS fields.

@@ -72,7 +72,7 @@ flag corrections in a PR.
 | KV | Key-Value (Cloudflare KV) | Not used; the corpus store is D1. | CF, D1 |
 | R2 | (Cloudflare object storage) | Not used; ingest files are published on a GitHub release. | CF, D1 |
 | SPA | Single-Page Application | The `ui/` React app on Pages. | CF, UI, SSE |
-| SSE | Server-Sent Events | The only browser↔Worker transport (`POST /api/run`). | SPA, API |
+| SSE | Server-Sent Events | How the Worker streams a run to the browser (`POST /api/run`). | SPA, API |
 | Worker | (Cloudflare Worker) | The one `/run` engine + `scheduled()` cron. | CF, D1 |
 
 ## Protocols, agents & AI
@@ -112,7 +112,7 @@ flag corrections in a PR.
 | a11y | accessibility | sr-only h1, aria-live, focus rings, axe gate. | WCAG, AA |
 | CTA | Call to Action | The one primary action above the fold. | UX, UI |
 | FOUC | Flash of Unstyled Content | Prevented by the CSP-safe `theme-init.js`. | CSP, UX |
-| CVD | Colour Vision Deficiency | Why accents are chosen for contrast + hue separation, not hue alone. | AA, a11y |
+| CVD | Colour Vision Deficiency | Why colour is never the only signal. | AA, a11y |
 | SEO | Search Engine Optimisation | Meta/OG tags on the landing page. | OG |
 | OG | Open Graph | Social-share meta tags. | SEO |
 | LCP | Largest Contentful Paint | Core Web Vital measured on the deploy. | FCP, INP, CLS |
@@ -130,7 +130,7 @@ flag corrections in a PR.
 | ADR | Architecture Decision Record | `docs/adr/*`; the index is `docs/adr/README.md`. | OGL, D1 |
 | TDD | Test-Driven Development | Strict, modules-only (tests first for load-bearing modules). | CI, PR |
 | CI | Continuous Integration | The green gate before squash-merge. | CD, PR, GHAS |
-| CD | Continuous Delivery/Deployment | Deploy is manual (`make deploy`), not CI-driven. | CI |
+| CD | Continuous Delivery/Deployment | Deploys are started by hand: `make deploy`, or the manual `deploy.yml` workflow. | CI |
 | KISS | Keep It Simple, Stupid | Core principle. | DRY, YAGNI, AHA |
 | DRY | Don't Repeat Yourself | Core principle — single source of truth. | KISS, SSOT |
 | YAGNI | You Aren't Gonna Need It | Core principle. | KISS, AHA |
@@ -146,7 +146,7 @@ flag corrections in a PR.
 | JSX | JavaScript XML | React syntax (jsx-a11y plugin deferred). | JS, a11y |
 | TTL | Time to Live | Cache lifetime (e.g. immutable asset caching). | — |
 | MVP | Minimum Viable Product | Scoping frame. | ROI |
-| ACE-FCA | Advanced Context Engineering for Coding Agents | The context-window discipline in `.claude/rules/context-management.md` (keep 40–60%, compact per phase). | — |
+| ACE-FCA | Advanced Context Engineering for Coding Agents | A context-window discipline for agent sessions (keep 40–60%, compact per phase). | — |
 
 ## Product & business
 

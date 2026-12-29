@@ -25,8 +25,8 @@ DOMAIN=sortmy.london bash scripts/finish_cf.sh    # first time only: attach the 
 
 ### …or from CI, with no local credential (017 P1)
 
-A dev environment without Cloudflare credentials cannot deploy **or verify** anything: the D1 binding
-is `remote = true`, so even `wrangler dev` refuses to start. Two dispatch-only workflows move that
+A dev environment without Cloudflare credentials cannot deploy **or verify** anything: the `[ai]` binding
+connects to Cloudflare, so even `wrangler dev` refuses to start. Two dispatch-only workflows move that
 work into Actions:
 
 | Workflow | Does | Gate |

@@ -22,13 +22,13 @@ source. The site signposts; it does not give advice.
 | Sort My Wander | Nearby heritage sites and green space | Historic England, Ordnance Survey |
 | Sort My Food Hygiene | Official hygiene ratings near a postcode | Food Standards Agency |
 | Sort My Scam Check | Looks up a firm and links to the Financial Conduct Authority register | Sample data only |
-| Founder's Copilot | Matches a startup idea to grants, using a model | Demo: sample data, by link only |
-| Sort My Route | Shows a step-free route | Demo: fixed example, by link only |
+| Founder's Copilot | Matches a startup idea to grants, using a model | Demo: sample data |
+| Sort My Route | Shows a step-free route | Demo: fixed example |
 
 Groundwork is the engine underneath:
 
 - **Workflows are config.** Each one is a JSON file in [`usecases/`](usecases/README.md). A new "nearest places" workflow
-  needs data, a registry entry and a JSON file, with no engine change.
+  needs data, registry entries and a JSON file, with no engine change.
 - **The agent streams its interface.** Results arrive as AG-UI events and render as A2UI cards.
 - **The four civic workflows use no model to produce answers.** A model may help choose the workflow when keywords are
   not enough.
@@ -38,7 +38,8 @@ Groundwork is the engine underneath:
 ## How
 
 Needs Node 24.15 or later, and [uv](https://docs.astral.sh/uv/) for the Python tests. Run `npm ci` in `ui/` and
-`worker/` first. No API key is needed.
+`worker/` first. No model API key is needed, but `make dev` needs a Cloudflare login (`npx wrangler login` in
+`worker/`), because the Workers AI binding always connects to Cloudflare.
 
 ```bash
 make dev     # Worker (:8787) and UI (:5173), then open http://localhost:5173
@@ -52,7 +53,7 @@ URL parameters, all optional:
 |---|---|
 | `?usecase=<id>` | Opens one workflow directly. The ids are the file names in `usecases/`, such as `sort-my-care` |
 | `?theme=light` or `?theme=dark` | Sets the theme; it is also in Settings |
-| `?dev=1` | Shows the event log and the panel for using your own model key (also `Ctrl+K`) |
+| `?dev=1` or `?dev=0` | Shows or hides the event log and the panel for using your own model key (also `Ctrl+K` or `Ctrl+I`) |
 
 Environment variables and deployment are in [Deploy to Cloudflare](docs/deploy-cloudflare.md). How data is collected and
 updated is in [`ingest/`](ingest/README.md).

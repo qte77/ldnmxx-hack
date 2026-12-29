@@ -8,7 +8,7 @@ listing what the site can do, never a silently wrong answer.
 |---|---|
 | Sort My Care, Sort My Wander, Sort My Food Hygiene | Live, official data |
 | Sort My Scam Check | Live, sample data only |
-| Founder's Copilot, Sort My Route | Demo, by link only |
+| Founder's Copilot, Sort My Route | Demo: opened from its home-page card or a link |
 | Benefits Copilot | Proposed |
 
 ## Founder's Copilot — the early-stage London founder *(demo)*
@@ -95,8 +95,8 @@ easy to miss.
 **Job:** *"Show me a free, nearby place worth a walk — with the real listing, not marketing copy."*
 
 **Joy:** enter a postcode → nearby heritage sites and green spaces appear as cards with distance, a
-plain-language "why", the curated **Historic England** listing to confirm, a "data as of …" freshness
-line, and the same "signpost, not advice" disclaimer. Deterministic and **register-only** on the corpus
+plain-language "why", the curated **Historic England** listing to confirm, and the same
+"signpost, not advice" disclaimer. Deterministic and **register-only** on the corpus
 engine (same seam as Sort My Care — proof the engine generalises).
 
 ## Sort My Food Hygiene — the Londoner choosing where to eat *(shipped)*

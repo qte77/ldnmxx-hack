@@ -19,7 +19,7 @@ config-driven agent engine (AG-UI events, A2UI cards), and a Python ingest.
 - **Clean root.** Runnable code in self-contained subdirs: `ui/` (SPA), `worker/` (CF Worker),
   `ingest/` (Python). Data in `data/`; stage defs in `usecases/`. No root `package.json`/`pyproject`.
 - **Cloudflare Workers**, not *Workflows*. Stage defs are **JSON**, read at runtime by a small
-  `runUsecase`. One `/run?usecase=<id>` endpoint.
+  `runUsecase`. One `/api/run?usecase=<id>` endpoint.
 - Thin **`Makefile`** is the only cross-language launcher — `make help`. Tests external to `src/`.
 - **Reuse**, don't rebuild: base = `qte77/agenthud-agui-a2ui`; fetcher = `qte77/polyfetch-scrape`.
 
