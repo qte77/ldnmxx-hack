@@ -1,7 +1,8 @@
 # Deploy to Cloudflare (full CF)
 
 Groundwork runs fully on Cloudflare: the **SPA on Cloudflare Pages** at `sortmy.london`, and the existing
-**Worker** serving **same-origin `/api/*`** via a Worker route (no CORS). GitHub Pages is retired.
+**Worker** serving **same-origin `/api/*`** via a Worker route (no CORS). GitHub Pages no longer
+hosts the app; it only shows the [sources and use cases page](architecture.md#hosting-and-operations).
 
 ## One-time setup
 

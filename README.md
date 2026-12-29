@@ -42,9 +42,10 @@ Needs Node 24.15 or later, and [uv](https://docs.astral.sh/uv/) for the Python t
 `worker/`), because the Workers AI binding always connects to Cloudflare.
 
 ```bash
-make dev     # Worker (:8787) and UI (:5173), then open http://localhost:5173
-make test    # UI, Worker and ingest tests
-make help    # all targets
+make dev        # Worker (:8787) and UI (:5173), then open http://localhost:5173
+make test       # UI, Worker, ingest and landscape tests
+make landscape  # build the sources and use cases page into _site/
+make help       # all targets
 ```
 
 URL parameters, all optional:
@@ -64,7 +65,8 @@ updated is in [`ingest/`](ingest/README.md).
   [user stories](docs/UserStory.md) · [design](docs/design.md) · [glossary](docs/glossary.md)
 - **Work on it:** [engineering practices](docs/engineering-practices.md) · [decisions](docs/adr/README.md) ·
   [plans](docs/plans/README.md) · [changelog](CHANGELOG.md) · [rules for coding agents](AGENTS.md)
-- **London data:** [sources](data/sources.json) · [candidate use cases](data/usecase-catalog.json)
+- **London data:** [sources and use cases](https://qte77.github.io/ldnmxx-hack/), a searchable page of public data sources, their
+  licences and ideas for using them ([data files](data/README.md))
 - **Built on:** [agenthud-agui-a2ui](https://github.com/qte77/agenthud-agui-a2ui)
 
 The project began at the Londonmaxxing 003 hackathon in July 2026; its [original submission](docs/archive/submission.md)
