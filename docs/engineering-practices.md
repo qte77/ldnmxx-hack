@@ -150,6 +150,9 @@ Overriding principle: **measure and verify on the live target — not vibes, not
   ESLint `^3`–`^9`, incompatible with this repo's ESLint 10, and forcing it on would
   need `legacy-peer-deps` — which undermines the same dependency strictness the other
   knobs add.
+- **Sweep arguments.** `python tests/e2e/ui_sweep.py [url] [label]`: `url` defaults to
+  `https://sortmy.london`, and `label` (default `remote`) names the results folder.
+  `devmode_check.py [url]` defaults to `http://localhost:4173`.
 - **A committed e2e run manifest carries history across sessions.** Each sweep run
   appends a compact JSON line (target, verdict, model-host hits, axe counts, broken
   flows) to `tests/e2e/runs.jsonl` (committed) alongside the existing gitignored
