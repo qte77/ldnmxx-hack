@@ -22,6 +22,8 @@ All notable changes are documented here (keep-a-changelog; hand-curated).
 
 ### Changed
 
+- `docs/plans/028-council-tax-support-guide.md`, `docs/plans/README.md`: new proposed plan for a council tax
+  support guide covering the 33 boroughs, with a small trial of an independent answer key. No code yet.
 - Contract fixtures: the vendored `workflow-definition/v1` schema and fixtures now come from protocols tag
   `workflow-definition/v1.0.2` (descriptions only, no schema change; the Python consumer's valid fixture is
   renamed to `valid/image-triage.json`, matching its `id`). Comments and docs refer to the sibling engine as
