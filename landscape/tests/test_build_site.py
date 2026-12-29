@@ -60,6 +60,46 @@ def page(data):
     return build_site.render(**data)
 
 
+def test_every_free_text_field_is_escaped(data):
+    raw = '<x">'
+    source = data["sources"]["sources"][0]
+    source.update(license=raw, redistribute_ok="yes", url=f"https://example.org/{raw}")
+    pattern = {**source, "id": "beta", "url": f"https://example.org/{{id}}/{raw}"}
+    data["sources"]["sources"].append(pattern)
+    data["sources"]["gaps"] = [raw]
+    for entry, fields in [
+        (source, ["name", "provides", "interface"]),
+        (pattern, ["name", "provides", "interface"]),
+        (data["catalog"]["usecases"][0], ["name", "jtbd"]),
+        (data["skills"]["skills"][0], ["title", "description"]),
+    ]:
+        entry.update(dict.fromkeys(fields, raw))
+    html = page(data)
+    assert raw not in html
+    assert "&lt;x&quot;&gt;" in html
+
+
+@pytest.mark.parametrize("bad", ["a b", "a&b", 'a"b', "a#b", "A", ""])
+def test_an_id_that_would_break_a_link_fails(data, bad):
+    data["sources"]["sources"][0]["id"] = bad
+    data["catalog"]["usecases"][0]["sources"] = [bad]
+    with pytest.raises(ValueError, match="id must"):
+        page(data)
+
+
+def test_a_service_id_that_would_break_a_link_fails(data):
+    data["skills"]["skills"][0]["id"] = "a&b"
+    data["live_ids"] = {"a&b"}
+    with pytest.raises(ValueError, match="id must"):
+        page(data)
+
+
+def test_a_licence_without_our_reading_fails(data):
+    data["sources"]["sources"][0]["license"] = "OGL-3.0"
+    with pytest.raises(ValueError, match="alpha"):
+        page(data)
+
+
 def test_values_from_the_data_are_escaped(data):
     html = page(data)
     assert "V&amp;A &lt;Alpha&gt;" in html
@@ -95,7 +135,11 @@ def test_a_missing_licence_says_not_yet_checked(data):
 
 @pytest.mark.parametrize(
     ("value", "label"),
-    [("yes", "Can be stored and shared"), ("conditional", "With conditions"), ("no", "Cannot be stored and shared")],
+    [
+        ("yes", "Can be stored and shared under its terms"),
+        ("conditional", "Extra conditions: read the terms first"),
+        ("no", "Cannot be stored and shared"),
+    ],
 )
 def test_a_checked_licence_shows_our_reading(data, value, label):
     data["sources"]["sources"][0].update(license="OGL-3.0", redistribute_ok=value)
@@ -106,11 +150,23 @@ def test_a_checked_licence_shows_our_reading(data, value, label):
     assert "Licence checked for 1 of 1 sources" in html
 
 
+def row(html, marker):
+    """The table row that contains the marker."""
+    return next(r for r in re.findall(r"<tr.*?</tr>", html, re.DOTALL) if marker in r)
+
+
 def test_every_entry_shows_its_own_date_and_the_page_shows_the_range(data):
     html = page(data)
-    assert "17 July 2026" in html
-    assert "19 July 2026" in html
+    assert '<time datetime="2026-07-17">17 July 2026</time>' in row(html, 'id="source-alpha"')
+    assert '<time datetime="2026-07-19">19 July 2026</time>' in row(html, "Idea One")
+    assert '<time datetime="2026-07-22">22 July 2026</time>' in html  # the gaps
     assert "between 17 July 2026 and 19 July 2026" in html
+
+
+def test_rows_carry_the_values_the_filters_use(data):
+    assert 'data-topic="Maps and places" data-licence="no"' in row(page(data), 'id="source-alpha"')
+    data["sources"]["sources"][0].update(license="OGL-3.0", redistribute_ok="no")
+    assert 'data-licence="yes"' in row(page(data), 'id="source-alpha"')
 
 
 @pytest.mark.parametrize(
@@ -144,10 +200,16 @@ def test_live_follows_the_workflow_files_not_the_catalogue(data):
 
 
 def test_sample_and_demo_services_are_labelled(data):
+    sample, demo = '<span class="tag">Sample data</span>', '<span class="tag">Demo</span>'
+    html = page(data)
+    assert sample not in html
+    assert demo not in html
     data["skills"]["skills"][0]["sampleData"] = True
-    assert "Sample data" in page(data)
+    assert sample in page(data)
     data["skills"]["skills"][0]["demoOnly"] = True
-    assert "Demo" in page(data)
+    html = page(data)
+    assert demo in html
+    assert sample not in html
 
 
 def test_a_live_list_that_disagrees_with_the_workflow_files_fails(data):
@@ -206,4 +268,6 @@ def test_the_real_site_builds_complete_and_self_contained(tmp_path):
         assert re.fullmatch(r"[\w-]+\.(css|js|svg)", name)
         assert (out / name).is_file()
     assert not re.search(r"url\(|@import", (out / "style.css").read_text(encoding="utf-8"))
-    assert "$" not in html
+    # No inline script, style or event handler, so the strict Content-Security-Policy blocks nothing.
+    assert "default-src 'none'" in html
+    assert not re.search(r"<style|<script(?! src)|<[^>]+\s(style|on\w+)=", html)

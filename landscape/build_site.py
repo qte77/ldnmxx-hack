@@ -7,6 +7,7 @@ escaped. Bad data stops the build, so a wrong page is never published.
 """
 
 import json
+import re
 import shutil
 import sys
 from datetime import date
@@ -39,8 +40,8 @@ CATEGORY = {
     "culture-leisure": "Culture and leisure",
 }
 REUSE = {
-    "yes": "Can be stored and shared",
-    "conditional": "With conditions",
+    "yes": "Can be stored and shared under its terms",
+    "conditional": "Extra conditions: read the terms first",
     "no": "Cannot be stored and shared",
 }
 STATUS = {
@@ -54,10 +55,17 @@ STATUS = {
 RENAMED = {"on-it": "sort-my-route"}
 
 
-def label(labels: dict[str, str], key: str, entry_id: str) -> str:
+def label(labels: dict[str, str], key: str | None, entry_id: str) -> str:
     if key not in labels:
         raise ValueError(f"{entry_id}: unknown value {key!r}, expected one of {sorted(labels)}")
     return labels[key]
+
+
+def link_id(entry_id: str) -> str:
+    """The id, if it can be used in a link as it is."""
+    if not re.fullmatch(r"[a-z0-9-]+", entry_id):
+        raise ValueError(f"{entry_id!r}: id must be lower-case letters, digits and hyphens")
+    return entry_id
 
 
 def day(iso: str) -> str:
@@ -82,10 +90,10 @@ def source_name(source: dict) -> str:
 
 
 def source_row(source: dict) -> str:
-    sid = source["id"]
+    sid = link_id(source["id"])
     topic = label(CATEGORY, source["category"], sid)
     if source.get("license"):
-        reuse = label(REUSE, source["redistribute_ok"], sid)
+        reuse = label(REUSE, source.get("redistribute_ok"), sid)
         licence = f'{escape(source["license"])}<span class="sub">{reuse}</span>'
     else:
         licence = '<span class="unchecked">Not yet checked</span>'
@@ -120,7 +128,7 @@ def live_item(skill: dict) -> str:
     tag = "Demo" if skill.get("demoOnly") else "Sample data" if skill["sampleData"] else ""
     badge = f' <span class="tag">{tag}</span>' if tag else ""
     return (
-        f'<li><a href="{APP}?usecase={escape(skill["id"])}"><strong>{escape(skill["title"])}</strong></a>{badge}'
+        f'<li><a href="{APP}?usecase={link_id(skill["id"])}"><strong>{escape(skill["title"])}</strong></a>{badge}'
         f'<span class="sub">{escape(skill["description"])}</span></li>'
     )
 

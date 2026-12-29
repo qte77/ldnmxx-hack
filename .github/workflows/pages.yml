@@ -12,12 +12,13 @@ on:
 permissions: {}
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }} # a manual run on a branch must not replace a waiting run on main
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: read
     steps:
@@ -34,6 +35,7 @@ jobs:
     needs: build
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 25 # two tries, each with its own limit of 10 minutes
     permissions:
       pages: write
       id-token: write
@@ -41,8 +43,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
-      # deploy-pages sometimes looks for the uploaded page before GitHub lists it (actions/deploy-pages#451),
-      # so a failed first try waits and runs once more. A second failure fails the job.
+      # deploy-pages sometimes fails for a moment, for example when it does not find the uploaded page yet
+      # (similar: actions/deploy-pages#451). Wait and try once more; a second failure fails the job.
       - id: deploy
         continue-on-error: true
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

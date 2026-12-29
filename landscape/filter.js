@@ -35,5 +35,11 @@ function reveal() {
 
 for (const control of [q, topic, licensed]) control.addEventListener("input", apply);
 window.addEventListener("hashchange", reveal);
+// Clicking the same link twice does not change the address, so there is no hashchange.
+document.addEventListener("click", (event) => {
+  if (event.target.closest?.("a")?.hash === location.hash) reveal();
+});
+// Some browsers restore the old filter values when you come back to the page.
+window.addEventListener("pageshow", apply);
 document.getElementById("filters").hidden = false;
 apply();
