@@ -5,7 +5,7 @@ Operating rules for agents (single source of truth).
 ## What this is
 
 The code behind sortmy.london, a free guide to London's public services: a React SPA, a Cloudflare Worker with a
-config-driven agent engine (AG-UI events, A2UI cards), and a Python ingest.
+config-driven agent engine (AG-UI events, A2UI cards), a Python ingest, and a Python page builder.
 - Resume point: latest `docs/plans/NNN-*.md` (index: `docs/plans/README.md`) · Design: `docs/design.md` ·
   Obsolete-but-historical docs: `docs/archive/`
 - Architecture: `docs/architecture.md` · Use cases: `docs/usecase-workflows.md` · Glossary
@@ -17,7 +17,8 @@ config-driven agent engine (AG-UI events, A2UI cards), and a Python ingest.
 ## Conventions
 
 - **Clean root.** Runnable code in self-contained subdirs: `ui/` (SPA), `worker/` (CF Worker),
-  `ingest/` (Python). Data in `data/`; stage defs in `usecases/`. No root `package.json`/`pyproject`.
+  `ingest/` (Python), `landscape/` (Python, builds the GitHub Pages site). Data in `data/`; stage defs in
+  `usecases/`. No root `package.json`/`pyproject`.
 - **Cloudflare Workers**, not *Workflows*. Stage defs are **JSON**, read at runtime by a small
   `runUsecase`. One `/api/run?usecase=<id>` endpoint.
 - Thin **`Makefile`** is the only cross-language launcher — `make help`. Tests external to `src/`.
