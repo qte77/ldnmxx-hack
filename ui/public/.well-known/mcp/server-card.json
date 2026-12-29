@@ -1,13 +1,13 @@
 {
   "name": "sortmy-london-mcp",
-  "description": "Deterministic MCP tools over real London public-service registers (NHS/care, parks & heritage, food hygiene, FCA scam checks) — no LLM call inside a tool, ever (ADR 0007). Unauthenticated, public, rate-limited.",
+  "description": "Deterministic MCP tools over London public-service registers (NHS/care, parks & heritage, food hygiene) and a sample-data FCA scam check — no LLM call inside a tool, ever (ADR 0007). Unauthenticated, public, rate-limited.",
   "version": "1.0.0",
   "serverUrl": "https://sortmy.london/api/mcp",
   "protocolVersion": "2026-06-18",
   "tools": [
     {
       "name": "sort_my_care",
-      "description": "Find NHS and public health services near a postcode — GPs, pharmacies, hospitals, dentists.",
+      "description": "Find NHS and public health services near a postcode — GPs, hospitals, dentists. Community pharmacies are not listed.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -37,13 +37,13 @@
     },
     {
       "name": "sort_my_scam_check",
-      "description": "Check whether a firm is on the FCA's register of authorised financial businesses.",
+      "description": "Demo on made-up firms: shows how a check against the FCA register could work. It cannot check a real firm; use the official FCA register.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "prompt": {
             "type": "string",
-            "description": "A firm name, FCA reference number (FRN), or Companies House number to check against the FCA register."
+            "description": "A firm name, FCA reference number (FRN), or Companies House number to look up in the made-up sample."
           }
         },
         "required": ["prompt"],
