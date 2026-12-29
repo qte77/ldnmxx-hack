@@ -2,7 +2,7 @@
 title: "Plan 028 — council tax support: a guide for 33 boroughs and an independent answer key"
 type: plan
 updated: 2026-12-29
-status: "PROPOSED — assessment only, no code; waits on the owner decisions below"
+status: "OPEN — guide and answer-key trial accepted 2026-12-29; no code yet"
 refs:
   - docs/plans/011-benefits-copilot-wayfinder.md (the wayfinder boundary this plan depends on)
   - docs/adr/0001-general-workflow-engine.md
@@ -18,7 +18,7 @@ refs:
 **Verdict:** build the guide (part A). Run the answer key (part B) as a small trial first, because published
 worked examples are rare. We do not encode councils; that work belongs to rulespec-uk.
 
-**Next step:** the owner decisions below, then slice 1. Enter plan mode before writing code.
+**Next step:** slices 1 and 2. Enter plan mode before writing code.
 
 ## What the check found
 
@@ -57,7 +57,8 @@ workflow in the Worker. The catalogue's `sort-my-council-tax-band` is a differen
 
 **A claim link is verified when** the page opens, sits on the council's own site, names council tax
 support or reduction, and says how to apply. A second person or agent confirms it, and the date is stored. For sites
-that block automated fetches, someone opens the page in a normal browser; we do not work around the block.
+that do not load with a plain fetch, use polyfetch (owner decision 3). A link it cannot load is recorded as `not checked`,
+a claim-link status separate from the source states below.
 
 ## Part B — the answer key
 
@@ -82,10 +83,10 @@ Files live in a self-contained `answer-key/` folder, apart from the app. Nothing
 
 | # | Slice | Gate | Done when |
 |---|---|---|---|
-| 1 | Guide for Ealing, Merton and Newham | owner: decision 1 | Tests written first; three claim links verified; no-verdict wording checked by a test; accessibility check passes |
-| 2 | Answer-key trial: Redbridge, Ealing's example page, then a search across the other seven encoded London boroughs | owner: decision 2 | Each example found is run through the engine or marked "not testable" with the reason; the number of usable examples is known, even if it is zero |
+| 1 | Guide for Ealing, Merton and Newham | agent | Tests written first; three claim links verified; no-verdict wording checked by a test; accessibility check passes |
+| 2 | Answer-key trial: Redbridge, Ealing's example page, then a search across the other seven encoded London boroughs | agent | Each example found is run through the engine or marked "not testable" with the reason; the number of usable examples is known, even if it is zero |
 | 3 | Decision on part B | owner | Owner continues, narrows or stops it, based on the count from slice 2 |
-| 4 | Guide for the other 30 boroughs | owner: decision 3; then agent | 33 of 33 claim links verified; every record has a source state |
+| 4 | Guide for the other 30 boroughs | agent | 33 of 33 claim links verified; every record has a source state. If any link stays `not checked`, the slice stays open and the owner decides |
 | 5 | Answer key for the other encoded councils (only if slice 3 says yes) | owner: slice 3; then agent | Every one of the 100 has examples or "no independent example"; every mismatch is classed |
 
 Slices 1 and 2 are independent of each other. Schemes are reset each 1 April, so every record needs a new check after
@@ -100,12 +101,13 @@ Slices 1 and 2 are independent of each other. Schemes are reset each 1 April, so
 - With slice 1, update: CHANGELOG, README, `docs/architecture.md`, `docs/usecase-workflows.md`, `docs/UserStory.md`,
   `usecases/README.md`, `data/sources.json` and `data/usecase-catalog.json`. No new environment variable is planned.
 
-## Owner decisions
+## Owner decisions (2026-12-29)
 
-1. **Plan 011's boundary:** accept "wayfinder, not adjudicator" for this feature? Slice 1 depends on it.
-2. **Part B:** accept the trial (slice 2) before committing to all 100 councils?
-3. **Blocked sites:** who opens the pages that refuse automated fetches, nine at most?
-4. **Permission:** may we ask calculator providers for written consent? Until then, no calculator is used.
+1. **Plan 011's boundary:** accepted for this feature: wayfinder, not adjudicator.
+2. **Part B:** small trial first (slice 2), then decide using the count.
+3. **Blocked sites:** "use polyfetch for blocked sites". This covers the nine sites listed above.
+4. **Still open:** asking calculator providers for written consent. Not needed for slices 1 and 2; until then, no
+   calculator is used.
 
 ## Risks
 
