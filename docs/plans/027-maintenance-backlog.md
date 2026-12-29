@@ -1,7 +1,7 @@
 ---
 title: "Maintenance backlog: flaky live sweep, area-aware card taps, Dependabot alerts"
 type: plan
-status: "OPEN — row 3 shipped (#386); row 2 shipped pending a deploy and live check; row 1 fix merged pending 8 green scheduled runs (opened 2026-11-17)"
+status: "OPEN — row 3 shipped (#386); rows 1 and 2 done and confirmed live; only row 4 is left, waiting on an upstream release (opened 2026-11-17)"
 refs:
   - docs/plans/026-design-parity-completion.md (last closed arc)
   - "qte77 estate maintenance sweep, 2026-11-17: tiers open issues, alerts and TODOs by value and effort; this repo's rows above the cut are listed here"
@@ -11,21 +11,15 @@ refs:
 
 ## Handoff (read this first)
 
-**Status:** opened 2026-11-17 from the estate maintenance sweep. Row 3 shipped in #386 (2026-11-21). Row 2's code
-ships in #390; its live check waits on the next deploy. Row 1's
-cause is found and its fix is in review; the row closes after 8 green scheduled runs.
+**Status (2026-12-29):** rows 1, 2 and 3 are done. Only row 4 is open, and it waits on an upstream release.
 It covers the open items in this repo that the sweep ranked high value and low to medium effort, each checked live on
 2026-11-17. Lower-value open issues (#8, #161, #168, #185, #241, #305, #351, #352, #365) are not part of this arc and
 stay in GitHub Issues.
 
 **What's next, in order:**
 
-1. **Row 1, the flaky live sweep (#337).** Diagnose from the failed runs' artifacts first. Reproduce locally only if
-   the artifacts don't explain it.
-2. **Row 2, card taps use the saved area (#353).** Code shipped (see the row). Left: deploy, then the live check.
-   Deploy right after the merge: the scheduled sweep runs the new e2e assertion against production, and a run on
-   the old build fails it and comments on #337 (resetting row 1's count).
-3. **Row 3, the minimatch Dependabot alerts (#96, #97).** Lockfile fix in `ui/` and `worker/`.
+Rows 1-3 are done; see the table.
+
 4. **Row 4 (#150)** waits on an upstream release; check it when touching ESLint config, no action otherwise.
 
 **The loop:** one row per branch and PR, one worktree at a time. Before pushing, run `make test` and the same lint,
@@ -45,8 +39,8 @@ and the owner has given the go-ahead for the session.
 
 | Row | Files and refs |
 |---|---|
-| 1 | `.github/workflows/tier3-monitor.yml` (every 6 h; opens or comments on the alert issue on FAIL); `tests/e2e/ui_sweep.py` (`FAIL: a corpus flow (flows.json) did not render on: …`, around line 423); `tests/e2e/flows.json`. Failed runs: [43129117103](https://github.com/qte77/ldnmxx-hack/actions/runs/43129117103) (2026-11-12, desktop corpus flow did not render; axe 0 violations, 0 console errors, 0 failed requests) and one on 2026-11-08. The 22 scheduled runs after 2026-11-12 passed. |
-| 2 | Shipped: `ui/src/screens/areaAsk.ts` (the ask for the saved area, unit-tested in `ui/tests/areaAsk.test.ts`), `ui/src/AreaSelect.tsx` (the area select shared by Home and Settings; value in `ui/src/prefs.ts` `readBorough`/`writeBorough`), `ui/src/screens/Home.tsx` (`SuggestionChips`, `CategoryCard`, `RecentChips`, `Hero`). E2E: `tests/e2e/ui_sweep.py` `first_personal_answer` and `area_syncs`. Issue [#353](https://github.com/qte77/ldnmxx-hack/issues/353). |
+| ~~1~~ | ~~Find and fix the intermittent live-sweep failure~~ — [#337](https://github.com/qte77/ldnmxx-hack/issues/337), closed. The sweep read the page before the result was ready (#389), and later ran too fast (#413) | broken monitoring / M | done | 37 of 37 scheduled runs green since #413, checked 2026-12-29. The later alert, [#398](https://github.com/qte77/ldnmxx-hack/issues/398), is ready for the owner to close |
+| ~~2~~ | ~~Card and chip taps answer for the saved area~~ — [#353](https://github.com/qte77/ldnmxx-hack/issues/353), closed; shipped in #390. Not included: a postcode-level area, which waits for #351 | correctness / M | done | The scheduled live sweep passes the 2-taps-and-1-field check for Camden on desktop and mobile |
 | 3 | `ui/package-lock.json`, `worker/package-lock.json` (minimatch); Dependabot alerts 96 and 97 (medium). |
 | 4 | Issue [#150](https://github.com/qte77/ldnmxx-hack/issues/150); `ui/package.json` (ESLint 10). |
 
