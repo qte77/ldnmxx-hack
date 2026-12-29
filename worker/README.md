@@ -1,33 +1,28 @@
 # worker/ — Cloudflare Worker (`ldnmxx-hack-worker`)
 
-The middleware. `POST /api/run?usecase=founders-copilot|on-it|sort-my-care|sort-my-wander|sort-my-scam-check`
-→ `runUsecase` (plan→tool→render) → SSE (AG-UI events → A2UI batch), plus `POST /api/trace` (browser span
-forwarder) and `GET /api/freshness` (public read-only `corpus_meta` freshness JSON — `no-store`; lets the
-CI watchdog detect a dead ingest cron with zero credentials; `src/freshness.ts`).
+The API behind the site:
+
+- `POST /api/run` runs a workflow and streams AG-UI events and A2UI cards. `?usecase=<id>` picks one; without it the
+  router chooses.
+- `POST /api/mcp` offers the four civic workflows as tools for other agents.
+- `POST /api/trace` forwards browser spans.
+- `GET /api/freshness` returns the date of each dataset, uncached (`src/freshness.ts`).
+
 Self-contained (`wrangler.toml`, `package.json`, `tsconfig`); tests in `worker/test/`. Secrets are Worker
 secrets only.
 
 **Live:** serves <https://sortmy.london/api/*> via a Worker route (`wrangler.toml`). Files: `src/worker.ts`
 (`runUsecase`, injection guard + per-IP rate-limit, fail-closed CORS, `/api/trace`), `src/usecases.ts` (loads/guards `usecases/*.json`),
 `src/agent/model.ts` (OpenRouter call, forced `render_ui` tool, stub fallback), `src/agent/providers.ts`
-(keyless free chain: Workers AI → OpenRouter `:free` → GitHub Models → stub), `src/a2ui/cards.ts`
+(keyless free chain: Workers AI → OpenRouter `:free` → stub), `src/a2ui/cards.ts`
 (deterministic stub cards from `data/demo/*.json`), `src/trace/arize.ts` (console spans + real Arize
 OTLP export when `ARIZE_API_KEY`+`ARIZE_SPACE_ID` are set).
 
-**General engine.** `src/workflows.ts` is the registry — render `mode` → card builder, deterministic
-query `exec` → corpus query. Adding a **corpus workflow** (nearest-N, e.g. **Sort My Care**/**Sort My
-Wander**) is register + a JSON; `runUsecase`/`renderBatch` never change (open/closed). **Sort My Scam
-Check** is a **match**-shape workflow instead (firm name/FRN lookup, not nearest-N) — it lives in its own
-`src/scam/{registry,query,render}.ts` module behind a dedicated `scam` render mode + `query_scam` exec,
-never a verdict, always a signpost to the FCA register. Flagship: **Sort My Care** (`src/corpus/*`,
-`usecases/sort-my-care.json`) — a model-free + fetch-free postcode → nearest-NHS signpost over a
-**synthetic** corpus (`data/care/*.json`; real ingest + CF D1 are follow-ups). It reports honestly as
-deterministic (`USAGE mode:demo`) and shows the corpus freshness + a curated "confirm with the official
-source" disclaimer in the render. `src/dates.ts` validates the `asOf` freshness date (oldest valid ISO
-date only), and `src/agent/model.ts`'s `callModelTool` retries once on a transient HTTP status before
-falling back. No new env or CLI switch beyond `?usecase=<id>` (postcode/query passed as the run `prompt`).
+**Engine.** `src/workflows.ts` is the registry. How the workflows run is in
+[architecture](../docs/architecture.md); how to add one is in
+[use-case workflows](../docs/usecase-workflows.md).
 
-**Run:** `npm run dev` (or `make dev_worker`); tests via `npm run test` (plain-vitest `worker.fetch()`);
+**Run:** `npm run dev` (or `make dev_worker`); live logs: `npm run tail`; tests via `npm run test` (plain-vitest `worker.fetch()`);
 lint via `npm run lint` (strictTypeChecked, matching `ui/`).
 
 **Switches:** `?demo=1` forces the keyless stub even with a model key present; BYOK via
