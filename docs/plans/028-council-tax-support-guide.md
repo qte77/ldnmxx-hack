@@ -57,7 +57,8 @@ workflow in the Worker. The catalogue's `sort-my-council-tax-band` is a differen
 
 **A claim link is verified when** the page opens, sits on the council's own site, names council tax
 support or reduction, and says how to apply. A second person or agent confirms it, and the date is stored. For sites
-that block automated fetches, use polyfetch (owner decision 3). A page it cannot load stays "not checked".
+that do not load with a plain fetch, use polyfetch (owner decision 3). A link it cannot load is recorded as `not checked`,
+a claim-link status separate from the source states below.
 
 ## Part B — the answer key
 
@@ -85,7 +86,7 @@ Files live in a self-contained `answer-key/` folder, apart from the app. Nothing
 | 1 | Guide for Ealing, Merton and Newham | agent | Tests written first; three claim links verified; no-verdict wording checked by a test; accessibility check passes |
 | 2 | Answer-key trial: Redbridge, Ealing's example page, then a search across the other seven encoded London boroughs | agent | Each example found is run through the engine or marked "not testable" with the reason; the number of usable examples is known, even if it is zero |
 | 3 | Decision on part B | owner | Owner continues, narrows or stops it, based on the count from slice 2 |
-| 4 | Guide for the other 30 boroughs | agent | 33 of 33 claim links verified; every record has a source state |
+| 4 | Guide for the other 30 boroughs | agent | 33 of 33 claim links verified; every record has a source state. If any link stays `not checked`, the slice stays open and the owner decides |
 | 5 | Answer key for the other encoded councils (only if slice 3 says yes) | owner: slice 3; then agent | Every one of the 100 has examples or "no independent example"; every mismatch is classed |
 
 Slices 1 and 2 are independent of each other. Schemes are reset each 1 April, so every record needs a new check after
