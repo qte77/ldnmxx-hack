@@ -109,7 +109,7 @@ bigger than it looks (A2UI card restyle + `ui_sweep.py` variant/axe iteration).
    URLs/env/CLI documented · issues opened/updated/closed · tick the plan Progress table ·
    **progress report** (shipped · next · % · blocked/deferred).
 4. **Decide-by-defaults are in the plan — apply them silently; never stall.** Owner gates: NONE
-   (only the one-per-session `--admin` merge go-ahead).
+   (only the one-per-session merge go-ahead).
 
 ### What P1 actually proved (and how, without credentials)
 
@@ -135,14 +135,14 @@ written from this probe alone — P1's remote sweep followed once the credential
   offline approximation (016 lost a sweep to a 330 m-off marker).
 - **wrangler in `worker/`:** ALWAYS `--config wrangler.toml`; creds from root `.env` / `~/.cf-token`.
 - **markdownlint MD004:** never let a wrapped line start with `+`/`-`/`*`.
-- **CodeFactor is a REQUIRED check** `--admin` cannot bypass.
+- **CodeFactor is a REQUIRED check**, also for owner-authorised merges.
 - **No apostrophes inside `bash -c '…'`** gh/git message strings; avoid heredocs in Bash (classifier).
 - Data honesty: labels/officialLink/attribution live in **reviewed TS**, never in ingested data.
 
 ### Conventions (hard — unchanged)
 
 Conventional Commits · noreply (`qte77` / `93844790+qte77@users.noreply.github.com`) ·
-`--no-gpg-sign` · `env -u GH_TOKEN -u GITHUB_TOKEN` on git/gh · SHA-pin new Actions · KISS/DRY/
+signing as set by the owner · git/gh credentials as set by the owner · SHA-pin new Actions · KISS/DRY/
 YAGNI/AHA · worker stays TS 6 · strict module-TDD only · **self-host all js/css/fonts (no CDN)**.
 
 ## Context (why)
@@ -491,11 +491,11 @@ loop: this devcontainer has **no Cloudflare credentials**, so `make dev`, `make 
 Binds `.claude/rules/unattended-execution.md` + the e2e-runnability checklist in
 `docs/plans/README.md`: **branch per topic** → strict module-TDD (RED first; modules only) →
 gates (`make test` + tsc + eslint worker/shared/ui + ruff + markdownlint) + **security** (gitleaks +
-semgrep; `detectInjection` on router input) → push → **squash-merge ONLY on green CI** → `--admin`
-(ruleset-gated) → **prune remote + local branches**. Deploy ritual per phase: deploy →
+semgrep; `detectInjection` on router input) → push → **squash-merge ONLY on green CI** (owner-authorised;
+ruleset-gated) → **prune remote + local branches**. Deploy ritual per phase: deploy →
 hash-asserting MIME pre-flight (browser headers) → edge-settle → sweep → `runs.jsonl` (honest FAILs
 kept). Decide-by-defaults applied silently; never stall waiting on the owner. **Owner touchpoints:
-the one-per-session `--admin` merge go-ahead, and — corrected in P1 — the one-time Cloudflare
+the one-per-session merge go-ahead, and — corrected in P1 — the one-time Cloudflare
 credential above, without which no phase can be live-verified.**
 
 ## Verification

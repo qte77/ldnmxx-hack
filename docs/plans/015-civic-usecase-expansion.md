@@ -191,9 +191,9 @@ exactly what #80 removed. A nearest-N corpus usecase is register-only (this is e
 
 ### Conventions (hard — unchanged)
 
-- Branch-per-topic → Conventional Commits → push → **squash-merge `--admin` ONLY on green CI+tests** →
-  **prune** remote+local. `env -u GH_TOKEN -u GITHUB_TOKEN` · noreply (`qte77` /
-  `93844790+qte77@users.noreply.github.com`) · `--no-gpg-sign` (rebase: `-c commit.gpgsign=false`) ·
+- Branch-per-topic → Conventional Commits → push → **squash-merge (owner-authorised) ONLY on green CI+tests** →
+  **prune** remote+local. git/gh credentials as set by the owner · noreply (`qte77` /
+  `93844790+qte77@users.noreply.github.com`) · signing as set by the owner ·
   SHA-pin new Actions · KISS/DRY/YAGNI · assume strict lint+typing+sec.
 - **Strict module-TDD**: test FIRST for load-bearing MODULES only, never config/glue/CSS. The engine
   generalisation (W1) is a real module → test-first; usecase JSON/corpus wiring is data/glue.
@@ -398,8 +398,8 @@ the corpus id. `workflows.ts` registry: `render.corpus` + `query.query_corpus`; 
   date format validated (#142) · #129 `RENDER_MODES`/`STAGE_EXECS` derived from registry keys, closing ADR
   0001's known minus (#143) · #130 e2e asserts On It and records video in both orientations (#144).
 - **Conventions (hard, unchanged from 014):** branch-per-topic → Conventional Commits → CI-gated PR →
-  squash-merge `--admin` **only on green** → **prune**. `env -u GH_TOKEN -u GITHUB_TOKEN` · noreply ·
-  `--no-gpg-sign` (rebase: `-c commit.gpgsign=false`) · SHA-pin Actions · **strict module-TDD** (tests first
+  squash-merge (owner-authorised) **only on green** → **prune**. git/gh credentials as set by the owner · noreply ·
+  signing as set by the owner · SHA-pin Actions · **strict module-TDD** (tests first
   for load-bearing modules only) · assume strict lint+typing+sec · worker stays on **TS 6** (eslint compat).
 - **Verify per usecase:** `make test` + `tsc` + `eslint` (ui+worker) + markdownlint + the e2e sweep clean
   (0 model-host, a11y heading/button, `summary.json` PASS); "signpost not advice" disclaimer + freshness

@@ -27,6 +27,7 @@ All notable changes are documented here (keep-a-changelog; hand-curated).
   outdated claims are gone (the Demo/Live switch, accent variants, zod 3, trace export still planned). The four
   screenshots from before the redesign are removed.
 - `worker/`, `ui/`, `data/` and `usecases/` READMEs: outdated workflow names and features corrected.
+- `docs/plans/`, `AGENT_LEARNINGS.md`: machine-specific and privileged commands replaced with neutral wording.
 - `docs/plans/029-clear-docs-and-landscape.md`: new plan for the docs cleanup and a London data landscape page.
 - `docs/plans/028-council-tax-support-guide.md`, `docs/plans/README.md`: new proposed plan for a council tax
   support guide covering the 33 boroughs, with a small trial of an independent answer key. No code yet.

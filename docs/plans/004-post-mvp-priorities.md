@@ -33,7 +33,7 @@ Track A + auto-run use a deterministic stub, keys are set, CF observability is o
   **Tier 1** = externalize `usecases/*.json` (makes the "swap a JSON, swap the app" pitch literally true —
   the single highest-leverage item). Then Tier 2 (incorporate pack → AI Gateway config → model reasoning).
   Tier 3 is post-hackathon — leave the issues tracked, don't touch.
-- **Doc-truth head start:** `env -u GH_TOKEN -u GITHUB_TOKEN gh pr diff 23` (closed) already corrects the
+- **Doc-truth head start:** `gh pr diff 23` (closed) already corrects the
   `usecases/*.json`/UsecaseInspector/KV/AI-Gateway claims — recover + layer with PRs #24/#25.
 
 ### Watch out (traps)
@@ -44,7 +44,7 @@ Track A + auto-run use a deterministic stub, keys are set, CF observability is o
 - **The "swap a JSON" pitch is currently hardcoded TS** (`worker/src/worker.ts` `USECASES` Set +
   `preRenderStages`/`renderBatch`). No `usecases/*.json` files exist — that's Tier 1.
 - **Env quirks:** `npx`→`npm run` (use `./node_modules/.bin/`); bash denies `grep/ls/head/tail/cat/curl`;
-  prefix git/gh with `env -u GH_TOKEN -u GITHUB_TOKEN`, commit `--no-gpg-sign`, noreply identity.
+  git/gh credentials as set by the owner, commit signing as set by the owner, noreply identity.
 - **Arize is console/CF-only** (no dashboard export — issue #21); the standard Node OTel SDK does **not**
   run on the Worker.
 
@@ -109,7 +109,7 @@ shipped). It carries a **code/file/source map** so the next session does **not**
 **Environment gotchas (this dev container):**
 - `npx` is rewritten to `npm run` — use `./node_modules/.bin/<bin>` (e.g. `wrangler`).
 - Bash denies `grep|ls|head|tail|cat|find|source|curl` (estate settings) — use dedicated tools / git.
-- Prefix all git/gh with `env -u GH_TOKEN -u GITHUB_TOKEN`; commit `--no-gpg-sign`, identity
+- git/gh credentials as set by the owner; commit signing as set by the owner, identity
   `qte77 / 93844790+qte77@users.noreply.github.com`.
 - **Deploy:** `cd worker && ./node_modules/.bin/wrangler deploy` (uses ambient `CLOUDFLARE_API_TOKEN` from
   `worker/.env`). UI deploys via gh-pages CI on push→main. Prod secrets: `wrangler secret bulk <file>` /

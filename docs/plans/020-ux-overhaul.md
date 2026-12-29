@@ -47,12 +47,11 @@ in 5 sub-phases, sweep each); place-names = fuller curated `data/places.json` **
 
 branch per topic → RED-first (modules only; CSS/wiring → e2e) → gates (`npm --prefix worker|ui run
 lint|typecheck|test` [ui: `build`+`size`] · `uvx ruff@0.15.22 check` + `uvx pytest -q ingest` if ingest touched ·
-semgrep · markdownlint `rtk proxy npx --yes markdownlint-cli2 "<file.md>"`) → push → PR → CI green → `gh pr merge
-<n> --squash --admin --delete-branch` → `git switch main && git pull` → per UI/data phase: deploy (owner) + sweep.
+semgrep · markdownlint `rtk proxy npx --yes markdownlint-cli2 "<file.md>"`) → push → PR → CI green → squash-merge (owner-authorised), deleting the branch → `git switch main && git pull` → per UI/data phase: deploy (owner) + sweep.
 
 ### Watch-outs (carried; do NOT relearn)
 
-- **Deploy + `gh pr merge --admin`** are classifier-gated for the agent; owner authorized `--admin` squash (never
+- **Deploying and merging past branch protection** are classifier-gated for the agent; the owner has authorised squash merges (never
   touch rulesets). Deploy is an owner action.
 - **exactOptionalPropertyTypes** both tsconfigs; **cyclomatic complexity ≤12/function** (extract a helper —
   e.g. arc-019 `freshnessResponse`). **Size budget JS ≤150KB / CSS ≤8KB gzip** (`ui/scripts/check-bundle-size.mjs`) —
@@ -65,8 +64,8 @@ semgrep · markdownlint `rtk proxy npx --yes markdownlint-cli2 "<file.md>"`) →
 
 ### Conventions (hard)
 
-Conventional Commits · noreply (`qte77` / `93844790+qte77@users.noreply.github.com`) · `--no-gpg-sign` ·
-`env -u GH_TOKEN -u GITHUB_TOKEN` on git/gh · squash-`--admin` on green (never modify rulesets) · prune.
+Conventional Commits · noreply (`qte77` / `93844790+qte77@users.noreply.github.com`) · signing as set by the owner ·
+git/gh credentials as set by the owner · owner-authorised squash on green (never modify rulesets) · prune.
 
 ## Context (why)
 
@@ -174,7 +173,7 @@ for *modules* only; CSS/wiring/glue → the e2e sweep is the test); lint + typin
 
 ## Standing execution contract
 Branch per phase → RED-first (P1/P2 modules, P3 gate) → gates (worker+ui lint/typecheck/test[/build/size], ruff/pytest
-if ingest touched, semgrep, markdownlint via `rtk proxy npx … <files>`) → push → PR → CI green → squash-`--admin`
+if ingest touched, semgrep, markdownlint via `rtk proxy npx … <files>`) → push → PR → CI green → owner-authorised squash
 → `git switch main && git pull` → per UI/data phase: deploy (owner) + tier-3 sweep (axe + screenshots H+V, varied
-viewport). Conventional Commits · noreply · `--no-gpg-sign` · `env -u GH_TOKEN -u GITHUB_TOKEN`. Compact at phase
+viewport). Conventional Commits · noreply · signing as set by the owner · git/gh credentials as set by the owner. Compact at phase
 boundaries; keep plan + memory in sync. See this plan's Handoff section above for onboarding + watch-outs.

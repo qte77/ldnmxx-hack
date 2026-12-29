@@ -149,8 +149,8 @@ workflow. Human-facing patterns live in [`docs/engineering-practices.md`](docs/e
   verify worktree-safety" refusal on `git status`/`diff`/`add` — but NOT uniformly: `git checkout -b`
   passed through untouched for the same agent in the same run while `status`/`diff`/`add` all got
   rewritten and blocked. Not predictable per-verb; a fresh worktree agent cannot know in advance which
-  git commands will work. Happened twice: once a worktree agent worked around it with inline
-  `GH_TOKEN= GITHUB_TOKEN= git ...` (WRONG — flagged, do not repeat), once an agent correctly stopped
+  git commands will work. Happened twice: once a worktree agent worked around it by clearing the
+  credential variables inline (WRONG — flagged, do not repeat), once an agent correctly stopped
   and reported (plan 026 row 1, logo — RIGHT).
 - **Fix (agent-side):** STOP AND REPORT the exact error verbatim the first time this happens. Do not
   search for a syntactic bypass, even one that "works" — the block exists for a safety reason this

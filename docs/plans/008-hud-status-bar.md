@@ -66,8 +66,8 @@ a 1-liner for the invalid `OPENROUTER_KEY` (401). Lands under **#18**.
 ### Conventions (unchanged)
 Plan mode before implementing · strict TDD (module tests only — not glue; ui tests are node-env pure fns) ·
 lint + CodeQL gate. Branch per topic → Conventional Commit → CI-gated PR → **squash-on-green** (the
-auto-mode classifier blocks agent self-`--admin`; surface the green PR for the user to merge) → prune.
-Identity: GitHub noreply, `--no-gpg-sign`, `env -u GH_TOKEN -u GITHUB_TOKEN`. Repo Actions policy =
+auto-mode classifier blocks agent merging with an override; surface the green PR for the user to merge) → prune.
+Identity: GitHub noreply, signing as set by the owner, git/gh credentials as set by the owner. Repo Actions policy =
 `allowed_actions=selected` + `sha_pinning_required`: SHA-pin **every** action (incl. transitive composite
 deps) + allowlist non-github actions, or CI startup-fails at 0s. `docs/submission.md` PARKED.
 
@@ -138,8 +138,8 @@ validator rejects invented ids; the render is grounded in the model's matches). 
 
 ## Workflow
 Branch `feat/phase2-pr3-hud-status` (off `main` **after #62 merges**, else off `main` + rebase) → commit by
-topic → CI-gated PR → squash-on-green → prune. Identity: GitHub noreply, `--no-gpg-sign`, prefix git/gh with
-`env -u GH_TOKEN -u GITHUB_TOKEN`. Tick living handoff 007 (PR-3 ✅ → PR-4 next). PR body via `--body-file`.
+topic → CI-gated PR → squash-on-green → prune. Identity: GitHub noreply, signing as set by the owner,
+git/gh credentials as set by the owner. Tick living handoff 007 (PR-3 ✅ → PR-4 next). PR body via `--body-file`.
 
 ## Verification
 - **Per PR:** `make test` · worker `tsc --noEmit` · ui typecheck/lint/build · markdownlint · CodeQL.

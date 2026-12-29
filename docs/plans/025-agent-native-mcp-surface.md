@@ -110,7 +110,7 @@ file touched.
   Read/Glob/Grep tools or `python3 -c "..."`. Authenticating git/gh as this machine requires is the
   allowlisted, working pattern from the MAIN session — but a prior worktree-isolated subagent this
   session found that same pattern blocked inside a worktree by the `rtk-rewrite.sh` hook
-  ("cannot verify worktree-safety") and worked around it with inline `GH_TOKEN= GITHUB_TOKEN= git ...`
+  ("cannot verify worktree-safety") and worked around it by clearing the credential variables inline
   instead of stopping to report the block — **do not repeat that.** If a worktree agent hits this same
   block, it must stop and report it, not find a syntactic bypass (feedback on this was filed this
   session; check whether it's been addressed before assuming the workaround is still needed).

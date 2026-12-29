@@ -43,9 +43,9 @@ wip/workflow-definition-contract`, commit `69bb925`) — `span`→`name` across 
   pattern), the sibling deploy scripts. Don't rebuild.
 - **Housekeeping in Effort 2:** drop "Track A/B" wording (`grep -rin "track[ -][ab]"`); add ADR
   `docs/adr/0001-*`; UserStory Care entry; open the "engine: general query stage + workflow manifest" issue.
-- **Conventions:** branch-per-topic · Conventional Commits · `env -u GH_TOKEN -u GITHUB_TOKEN` on git/gh ·
-  GitHub noreply + `--no-gpg-sign` · SHA-pin any new Action · **agent can't self-merge** (branch protection;
-  auto-merge disabled; use `--admin` ONLY when the user explicitly says so). Surface green PRs for the user.
+- **Conventions:** branch-per-topic · Conventional Commits · git/gh credentials as set by the owner ·
+  GitHub noreply + signing as set by the owner · SHA-pin any new Action · **agent can't self-merge** (branch protection;
+  auto-merge disabled; merging past it ONLY when the user explicitly says so). Surface green PRs for the user.
 
 ### Open PRs / issues
 
@@ -171,9 +171,9 @@ UserStory/design/plans-001/CHANGELOG.
 ## Conventions (hard)
 Plan-mode before code · strict module-TDD (not glue/scripts) · KISS/DRY/YAGNI/AHA · SOC + per-workflow
 contracts · general engine · align to `qte77/protocols` · branch-per-topic · Conventional Commits · CI-gated
-PR · `env -u GH_TOKEN -u GITHUB_TOKEN` on git/gh · GitHub noreply + `--no-gpg-sign` · Actions policy
+PR · git/gh credentials as set by the owner · GitHub noreply + signing as set by the owner · Actions policy
 `allowed_actions=selected`+`sha_pinning_required` (SHA-pin every action) · agent can't self-merge (branch
-protection; `--admin` only when the user says so; auto-merge disabled).
+protection; merging past it only when the user says so; auto-merge disabled).
 
 ## Verification
 `make test` · `tsc --noEmit` · lint + CodeQL green. `make dev`: `?usecase=sort-my-care` + postcode → nearest
