@@ -10,8 +10,8 @@ counts.
 
 ## What it covers
 
-- **Sort My Care** — NHS and public health services near a postcode (GPs, pharmacies,
-  hospitals, dentists). Source: Care Quality Commission.
+- **Sort My Care** — NHS and public health services near a postcode (GPs, hospitals,
+  dentists). Community pharmacies are not listed. Source: Care Quality Commission.
 - **Sort My Wander** — parks, green spaces and listed heritage sites near a postcode. Source:
   Historic England & Ordnance Survey.
 - **Sort My Food Hygiene** — official food hygiene ratings for restaurants and takeaways near a
@@ -22,11 +22,11 @@ counts.
 
 Two further workflows exist as demos only (never auto-routed — reachable only via an explicit
 link): **Sort My Route** (a canned step-free transport route planner) and **Founder's Copilot**
-(a canned funding/incorporation copilot for London startups).
+(an AI model matches a startup idea to sample grants, with a fixed answer as fallback).
 
 ## How current the data is
 
-Results are a weekly-to-daily snapshot of official registers, not a live search. Every result
+Register results are a weekly-to-daily snapshot of official registers, not a live search. Every result
 carries its own date and a link to the official page. `GET /api/freshness` returns the exact
 ingest date and row count behind every workflow, machine-readably.
 

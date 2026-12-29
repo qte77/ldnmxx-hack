@@ -5,8 +5,9 @@
 > never invents an answer, and always shows the date + a link to confirm at the source.
 
 sortmy.london answers questions about London public services by routing them to one of a small
-set of real workflows, each backed by an official public register. No account, no cookies, no
-tracking beyond anonymous page-view counts. Results are a weekly-to-daily snapshot of official
+set of workflows. Care, green spaces and food hygiene use official public registers; the scam
+check uses sample data only. No account, no cookies, no tracking beyond anonymous page-view
+counts. Register results are a weekly-to-daily snapshot of official
 data, not a live scrape — every result states its own freshness date and links back to the
 official page so nothing here should be trusted as the final word.
 
@@ -22,15 +23,15 @@ official page so nothing here should be trusted as the final word.
 - [/openapi.json](https://sortmy.london/openapi.json) — machine-readable description of both
   endpoints above.
 - [POST /api/mcp](https://sortmy.london/api/mcp) — MCP (Model Context Protocol) JSON-RPC 2.0
-  endpoint: `initialize`, `tools/list`, `tools/call`. Exposes the 4 real workflows below as
+  endpoint: `initialize`, `tools/list`, `tools/call`. Exposes the 4 workflows below as
   MCP tools (`sort_my_care`, `sort_my_wander`, `sort_my_food_hygiene`, `sort_my_scam_check`) —
   the 2 demo-only workflows are never exposed here either. Unauthenticated, rate-limited.
 
 ## Workflows (skills)
 
 - [Sort My Care](https://sortmy.london/?usecase=sort-my-care) — find NHS and public health
-  services near a postcode (GPs, pharmacies, hospitals, dentists). Source: Care Quality
-  Commission.
+  services near a postcode (GPs, hospitals, dentists). Community pharmacies are not listed.
+  Source: Care Quality Commission.
 - [Sort My Wander](https://sortmy.london/?usecase=sort-my-wander) — find parks, green spaces
   and listed heritage sites near a postcode. Source: Historic England & Ordnance Survey.
 - [Sort My Food Hygiene](https://sortmy.london/?usecase=sort-my-food-hygiene) — official food
@@ -44,8 +45,9 @@ official page so nothing here should be trusted as the final word.
 
 - [Sort My Route](https://sortmy.london/?usecase=sort-my-route) — plans a step-free public
   transport route between two London places. Canned demo, no live transport API behind it.
-- [Founder's Copilot](https://sortmy.london/?usecase=founders-copilot) — a demo copilot
-  matching London startup founders to funding and incorporation steps. Canned demo.
+- [Founder's Copilot](https://sortmy.london/?usecase=founders-copilot) — a demo that
+  matches a startup idea to sample grants. An AI model assesses the idea, with a fixed answer as
+  fallback; the grants and the incorporation step are not live data.
 
 ## Optional
 
