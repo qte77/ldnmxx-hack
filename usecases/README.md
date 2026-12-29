@@ -1,6 +1,6 @@
 # usecases/ — declarative stage defs
 
-`founders-copilot.json` + `sort-my-route.json` define each workflow's plan→tool→render **stage choreography**,
+Each JSON file defines one workflow's plan→tool→render **stage choreography**,
 read at runtime by the small `runUsecase` interpreter in `worker/src/worker.ts` (loaded + guarded by
 `worker/src/usecases.ts`). Selected by the `?usecase=<id>` query param — **swapping/adding a JSON swaps
 the app**, same engine, same `/run` endpoint.
@@ -48,5 +48,5 @@ Schema (guarded at load):
 }
 ```
 
-Each stage plays its `events` (paced) over SSE and emits one Arize span named `name`. Both workflows +
-judging alignment: `docs/usecase-workflows.md`.
+Each stage plays its `events` (paced) over SSE and emits one Arize span named `name`. What each workflow does:
+[`docs/usecase-workflows.md`](../docs/usecase-workflows.md).

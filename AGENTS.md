@@ -4,12 +4,10 @@ Operating rules for agents (single source of truth).
 
 ## What this is
 
-Modular **AG-UI/A2UI** hackathon app on a **Cloudflare Worker** (Londonmaxxing 003, Sat 4 Jul 2026).
-- Build plan + source map: `docs/plans/001-build-plan.md`
-- Resume point: latest `docs/plans/NNN-*.md` · Design: `docs/design.md` · Obsolete-but-historical
-  docs: `docs/archive/`
-- **This repo (`ldnmxx-hack`) is the SSOT** — an earlier private sibling project is read-only
-  **archival deep-reference** only (do not edit it or treat it as canonical).
+The code behind sortmy.london, a free guide to London's public services: a React SPA, a Cloudflare Worker with a
+config-driven agent engine (AG-UI events, A2UI cards), and a Python ingest.
+- Resume point: latest `docs/plans/NNN-*.md` (index: `docs/plans/README.md`) · Design: `docs/design.md` ·
+  Obsolete-but-historical docs: `docs/archive/`
 - Architecture: `docs/architecture.md` · Use cases: `docs/usecase-workflows.md` · Glossary
   (abbreviations): `docs/glossary.md` · Architecture decisions: `docs/adr/README.md` (index —
   read this before adding or superseding an ADR)
@@ -20,7 +18,7 @@ Modular **AG-UI/A2UI** hackathon app on a **Cloudflare Worker** (Londonmaxxing 0
 
 - **Clean root.** Runnable code in self-contained subdirs: `ui/` (SPA), `worker/` (CF Worker),
   `ingest/` (Python). Data in `data/`; stage defs in `usecases/`. No root `package.json`/`pyproject`.
-- **Cloudflare Workers**, not *Workflows*. Stage defs are **JSON**, read at runtime by a ~60-LOC
+- **Cloudflare Workers**, not *Workflows*. Stage defs are **JSON**, read at runtime by a small
   `runUsecase`. One `/run?usecase=<id>` endpoint.
 - Thin **`Makefile`** is the only cross-language launcher — `make help`. Tests external to `src/`.
 - **Reuse**, don't rebuild: base = `qte77/agenthud-agui-a2ui`; fetcher = `qte77/polyfetch-scrape`.
@@ -32,12 +30,11 @@ Modular **AG-UI/A2UI** hackathon app on a **Cloudflare Worker** (Londonmaxxing 0
 - Branch per topic → Conventional Commits (`.gitmessage`) → CI-gated PR → prune.
 - Identity: GitHub **noreply only** (`qte77` / `93844790+qte77@users.noreply.github.com`); signing and
   credential workarounds for this machine live in private memory, not in repo files.
-- **Secrets** (OpenRouter / Arize / ElevenLabs / Companies House) are **Worker secrets only** — never in
+- **Secrets** (OpenRouter / Arize) are **Worker secrets only** — never in
   code or the SPA bundle.
-- **Scraped data is ToU-gated** → `data/real/` gitignored; only synthetic `data/demo/` is committed.
+- **Scraped data is ToU-gated** → `data/real/` gitignored; only synthetic or openly licensed samples are committed.
 
 ## Decisions locked
 
-- **AG Grid deferred** → render built-in A2UI cards (Column/Card/Text). **A2UI/AG-UI are the protocol
-  stack, NOT sponsors.**
-- Sponsors: Cloudflare · OpenRouter · Arize · AG Grid (deferred) · ElevenLabs (stretch) · TRMNL (opt).
+- **Built-in A2UI cards only** (Column/Card/Text); no grid library.
+- **Signpost, never adjudicate:** no personal verdicts, no personal data stored on our side, verified official links only.

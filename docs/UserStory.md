@@ -1,15 +1,17 @@
 # User stories
 
-The users the one engine serves (distilled from an earlier private sibling project's briefs). **One input (017 P3):**
-every journey starts the same way — the Londoner **asks in their own words** in a single box, and the
-Worker's router (ADR 0004) picks the workflow and builds it; there is no manual switcher and no default
-flagship. An unrecognised ask returns an honest **no-match** card listing what the app can do (never a
-silently-wrong answer). The shipped civic flows — **Sort My Care**, **Sort My Wander** (free heritage +
-green space), **Sort My Food Hygiene**, **Sort My Scam Check** (clone-firm flag) — are all auto-routed;
-**Founder's Copilot** and the canned **Sort My Route** stay reachable via `?usecase=` (never
-auto-routed). **Benefits Copilot** is the v1 productization target (plans 010/011, proposed).
+Who the site serves. Every journey starts the same way: the Londoner **asks in their own words** in one box, and the
+Worker picks the workflow ([ADR 0004](adr/0004-query-driven-auto-routing.md)). A question it can't place gets a card
+listing what the site can do, never a silently wrong answer.
 
-## Founder's Copilot — the early-stage London founder *(Build London)*
+| Story | Status |
+|---|---|
+| Sort My Care, Sort My Wander, Sort My Food Hygiene | Live, official data |
+| Sort My Scam Check | Live, sample data only |
+| Founder's Copilot, Sort My Route | Demo, by link only |
+| Benefits Copilot | Proposed |
+
+## Founder's Copilot — the early-stage London founder *(demo)*
 
 **Who:** an early-stage London founder — an idea or working prototype, pre- or just-incorporated, no
 grant-writing expertise, no budget for a consultant.
@@ -19,10 +21,10 @@ grant-writing expertise, no budget for a consultant.
 
 **Job:** *"Where am I, what funding fits, who do I talk to, and get me incorporated — fast, one click."*
 
-**Joy:** describe the idea once → the copilot assesses the stage, surfaces matched grants with a
-qualify-first gate, suggests who to talk to, and produces a one-click **incorporation-ready** pack.
+**Joy:** describe the idea once → the copilot assesses the stage, ranks sample grants with an eligibility check first,
+and links the official steps to set up a company. Suggesting who to talk to is not built.
 
-## Sort My Route (formerly "On It") — the mobility-constrained Londoner *(Live London)*
+## Sort My Route — the mobility-constrained Londoner *(demo)*
 
 **Who:** a Londoner with a mobility constraint (wheelchair, buggy, temporary injury) navigating the city
 daily.
@@ -33,25 +35,21 @@ can't unify without multi-year inter-agency agreement (a **structural** gap, not
 
 **Job:** *"Get me there step-free, hands-free."* (Full vision: report the fault in the same breath.)
 
-**Joy:** speak an origin + destination → a step-free route with live disruption appears in a
-watch-it-work HUD; voice = accessible by default.
+**Joy (target):** speak an origin and destination → a step-free route with live disruption appears. Today the workflow
+shows one fixed example route; voice and live data are not built.
 
-## Both — an honest demo vs live
+## Knowing what is live
 
-**Who:** anyone watching the HUD — a judge, a teammate, or the founder themselves.
+**Who:** a developer watching a run, or a founder trying the copilot.
 
-**Pain:** the deterministic demo stub and the live agent now produce visibly different output, but the
-screen gives no way to tell which you're seeing — or to choose.
+**Job:** *"Tell me whether a model answered or I am seeing the fixed version."*
 
-**Job:** *"Tell me whether this is the canned demo or the real agent, and let me switch."*
+**Joy:** in the developer view a chip reports what the last run did: `LIVE · <model> · ~N tok`,
+`DEMO · deterministic` or `STUB · fell back`. It never claims "live" when the model failed.
 
-**Joy:** a **Demo⇄Live toggle** picks the next run's mode; an honest chip reports what the last run actually
-did — `LIVE · <model> · ~N tok`, `DEMO · deterministic`, or `STUB · fell back` — never claiming "live" when
-the model path degraded to canned.
+## Benefits Copilot — the Londoner who might be entitled *(proposed)*
 
-## Benefits Copilot — the Londoner who might be entitled *(Claim London)*
-
-*(Post-hackathon productization target — see plans [010](plans/010-civic-tool-v1.md) /
+*(See plans [010](plans/010-civic-tool-v1.md) /
 [011](plans/011-benefits-copilot-wayfinder.md); proposed, not yet accepted.)*
 
 **Who:** a Londoner who may qualify for support (Universal Credit, Council Tax Reduction, PIP, Healthy
@@ -71,8 +69,8 @@ an honest *"this is guidance, not a determination"* frame — a trustworthy sign
 
 ## Sort My Care — the Londoner who needs a nearby service *(shipped)*
 
-**Who:** any Londoner (or someone helping a relative) needing a nearby GP, pharmacy, urgent-care, dentist or
-mental-health service — new to the area, or with a service that closed.
+**Who:** any Londoner (or someone helping a relative) needing a nearby GP, dentist, hospital or other
+care service — new to the area, or with a service that closed.
 
 **Pain:** "which services near me, and are these the official ones?" is scattered across the NHS site, the
 borough, and search results; it's easy to land on a wrong or stale listing, and health queries carry real
@@ -101,6 +99,15 @@ plain-language "why", the curated **Historic England** listing to confirm, a "da
 line, and the same "signpost, not advice" disclaimer. Deterministic and **register-only** on the corpus
 engine (same seam as Sort My Care — proof the engine generalises).
 
+## Sort My Food Hygiene — the Londoner choosing where to eat *(shipped)*
+
+**Who:** a Londoner about to eat at or order from a place they don't know.
+
+**Job:** *"Show me the official hygiene ratings near me, and when each place was inspected."*
+
+**Joy:** enter a postcode → nearby places appear as cards with their Food Standards Agency rating, the inspection date
+and a link to the official page. No model and no opinion of our own.
+
 ## Sort My Scam Check — the Londoner checking a firm before they trust it *(shipped)*
 
 **Who:** a Londoner asked to trust or pay a firm they don't recognise — approached about an investment,
@@ -116,11 +123,12 @@ clearance."*
 **Joy:** enter a firm name or its FCA reference (FRN) → its register status appears as a card (authorised
 / no longer authorised / not on the register) with a plain-language "why", a deterministic note if a
 look-alike appears among the same search's results, and a mandatory link to **verify on the FCA
-register** — a **flag to investigate, never a green check** or a verdict.
+register** — a **flag to investigate, never a green check** or a verdict. Today it searches sample data, because the register's terms do
+not allow us to republish it.
 
 ## Why one engine
 
 These are agents doing real work across fragmented systems. The same `runUsecase` core serves them all by
-swapping a JSON — the modularity is the moat against one-off builds, and the general registry
+swapping a JSON, and the general registry
 (`worker/src/workflows.ts`) means a new corpus workflow is register + a JSON. See
 [`architecture.md`](architecture.md) and ADR [`0001`](adr/0001-general-workflow-engine.md).
