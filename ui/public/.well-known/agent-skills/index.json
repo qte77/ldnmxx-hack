@@ -39,7 +39,7 @@
     {
       "id": "sort-my-scam-check",
       "title": "Sort My Scam Check",
-      "description": "Check whether a firm is on the FCA's register of authorised financial businesses. Sample data only, not a live lookup.",
+      "description": "Demo on made-up firms: shows how a check against the FCA register could work. It cannot check a real firm; use the official FCA register.",
       "example": "is Thames Capital Partners a scam",
       "invoke": { "method": "POST", "url": "https://sortmy.london/api/run?usecase=sort-my-scam-check" },
       "source": "Financial Conduct Authority",
@@ -50,7 +50,7 @@
     {
       "id": "sort-my-route",
       "title": "Sort My Route",
-      "description": "Plan a step-free public transport route between two London places. Demo only — canned, not backed by a live transport API.",
+      "description": "Demo only: shows one fixed example of a step-free route, whatever places you ask for.",
       "example": "step-free from E8 3GT to Westminster",
       "invoke": { "method": "POST", "url": "https://sortmy.london/api/run?usecase=sort-my-route" },
       "sampleData": true,

@@ -37,13 +37,13 @@
     },
     {
       "name": "sort_my_scam_check",
-      "description": "Check whether a firm is on the FCA's register of authorised financial businesses. Sample data only, not a live lookup.",
+      "description": "Demo on made-up firms: shows how a check against the FCA register could work. It cannot check a real firm; use the official FCA register.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "prompt": {
             "type": "string",
-            "description": "A firm name, FCA reference number (FRN), or Companies House number to check against the FCA register."
+            "description": "A firm name, FCA reference number (FRN), or Companies House number to look up in the made-up sample."
           }
         },
         "required": ["prompt"],
