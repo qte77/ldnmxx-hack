@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>London public data: sources and use cases</title>
+<meta name="description" content="Public data sources for London, how to access them, what we know about their licences, and ideas for what to build with them.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="filter.js" defer></script>
+</head>
+<body>
+<header class="banner"><p>Looking for a London service? Go to <a href="$app">sortmy.london</a>. This page is for people who build with London data.</p></header>
+<main>
+<h1>London public data: sources and use cases</h1>
+<p>$source_count data sources, how to access them, and $idea_count ideas for what to build with them. It is the research behind <a href="$app">sortmy.london</a>, a free guide to London's public services.</p>
+<ul class="facts">
+<li>Licence checked for $licence_count of $source_count sources. For the rest, read the source's own terms before you use its data.</li>
+<li>Entries were last checked between $first_date and $last_date. Services and terms may have changed since.</li>
+</ul>
+<nav aria-label="On this page"><a href="#sources">Sources</a> <a href="#ideas">Use case ideas</a> <a href="#live">Already on sortmy.london</a> <a href="#gaps">Known gaps</a></nav>
+
+<div id="filters" class="filters" role="search" hidden>
+<label>Search sources and ideas <input type="search" id="q" autocomplete="off"></label>
+<label>Topic (sources) <select id="topic"><option value="">All topics</option>$topic_options</select></label>
+<label class="check"><input type="checkbox" id="licensed"> Only sources with a checked licence</label>
+<p id="count" role="status"></p>
+</div>
+
+<section aria-labelledby="sources">
+<h2 id="sources">Sources</h2>
+<p>The line under each licence is our own reading of whether you may store the data and share it with others. It always assumes that you follow the licence's own terms, such as crediting the source. It is not legal advice.</p>
+<table id="source-table">
+<thead><tr><th scope="col">Source</th><th scope="col">Topic</th><th scope="col">Access</th><th scope="col">Licence</th><th scope="col">Last checked</th></tr></thead>
+<tbody>
+$source_rows
+</tbody>
+</table>
+</section>
+
+<section aria-labelledby="ideas">
+<h2 id="ideas">Use case ideas</h2>
+<p>None of these is built, and listing one is not a promise to build it. "Shortlisted" means we would look at it first.</p>
+<table id="idea-table">
+<thead><tr><th scope="col">Use case</th><th scope="col">Status</th><th scope="col">Possible sources</th><th scope="col">Last checked</th></tr></thead>
+<tbody>
+$idea_rows
+</tbody>
+</table>
+</section>
+
+<section aria-labelledby="live">
+<h2 id="live">Already on sortmy.london</h2>
+<p>$live_count services. Those marked "Sample data" or "Demo" do not use live records.</p>
+<ul class="live">
+$live_items
+</ul>
+</section>
+
+<section aria-labelledby="gaps">
+<h2 id="gaps">Known gaps</h2>
+<p>Working notes from $gap_date: data we looked for and did not find, or found only in part.</p>
+<ul>
+$gap_items
+</ul>
+</section>
+</main>
+<footer><p>Spotted a mistake? <a href="https://github.com/qte77/ldnmxx-hack/issues">Open an issue</a>. The data and code are <a href="https://github.com/qte77/ldnmxx-hack">on GitHub</a>.</p></footer>
+</body>
+</html>

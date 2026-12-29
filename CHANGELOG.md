@@ -6,6 +6,10 @@ All notable changes are documented here (keep-a-changelog; hand-curated).
 
 ### Added
 
+- [Sources and use cases](https://qte77.github.io/ldnmxx-hack/): a searchable page on GitHub Pages of the London data
+  sources, licences, known gaps and use case ideas in `data/`, with the date each was last checked. Built by
+  `landscape/build_site.py` (`make landscape`) and published by `.github/workflows/pages.yml`. It loads no outside
+  scripts or fonts and works without JavaScript.
 - Home: a "Your area" select under the search box (#353). It is the same stored value as the Settings
   select (`ui/src/AreaSelect.tsx`, shared by both screens). With an area set, category cards, "Try:"
   chips and "Recently looked up" chips ask for that area (`ui/src/screens/areaAsk.ts`: "GP near E8 3GT"

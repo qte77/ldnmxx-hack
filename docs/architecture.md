@@ -96,6 +96,10 @@ uses their own key, the stage plays its fixed events.
 
 - The SPA is on Cloudflare Pages at `sortmy.london`; the Worker is on the same-origin route `sortmy.london/api/*`, so no
   CORS is needed. See [Deploy to Cloudflare](deploy-cloudflare.md).
+- **Sources and use cases page:** [`qte77.github.io/ldnmxx-hack`](https://qte77.github.io/ldnmxx-hack/) is one static page on GitHub Pages,
+  separate from the app. `landscape/build_site.py` builds it from `data/sources.json`, `data/usecase-catalog.json` and
+  the agent-skills index in `ui/public/.well-known/`. `pages.yml` publishes it on every push to `main`. The page shows
+  when each entry was last checked; publishing it does not check the sources again.
 - **Tracing:** spans go to the console. With `ARIZE_API_KEY` and `ARIZE_SPACE_ID` set, they are also exported to Arize.
 - **Freshness check:** `GET /api/freshness` is public and read-only. The CI watchdog uses it to notice a stopped ingest
   without any credentials.
