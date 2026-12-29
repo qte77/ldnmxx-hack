@@ -52,7 +52,7 @@ below.
 ### The loop (per phase / PR)
 
 branch per topic → strict module-TDD (RED first; glue/CSS/copy → e2e+axe) → gates → push → open PR →
-CI green → squash-merge (owner-authorised) → `git switch main && git pull` →
+CI green → squash-merge (owner-authorised), deleting the branch → `git switch main && git pull` →
 `make deploy` → dispatch `tier3-monitor.yml` → download artifact → confirm green + eyeball
 screenshots.
 
@@ -64,7 +64,7 @@ screenshots.
 
 ### Watch-outs (env quirks — do not relearn)
 
-- **an owner-authorised merge override is classifier-gated** — needs a settings.local.json allow-rule or live approval; owner authorized that kind of squash (never touch GitHub rulesets). If auto-blocked, surface to owner.
+- **Merging past branch protection is classifier-gated** — needs a settings.local.json allow-rule or live approval; the owner has authorised it for squash merges (never touch GitHub rulesets). If auto-blocked, surface to owner.
 - **Bash filter denies** `grep`/`ls`/`head`/`tail`/`find`-into-node_modules/curl-to-external-URL and many compound `;`|pipe commands → use `git grep`, `python3` to list dirs, redirect to a log + `Read` a slice, single-purpose commands. Emoji/`×`/unicode in a command can trip the filter → commit via `-F <file>`.
 - **markdownlint MD004**: never let a WRAPPED changelog line start with `+`/`-`/`*`.
 - **exactOptionalPropertyTypes** both tsconfigs; **cyclomatic complexity ≤12/function** (P4 + P5 both hit it → extract a helper / subcomponent, e.g. P5's `Hero`).

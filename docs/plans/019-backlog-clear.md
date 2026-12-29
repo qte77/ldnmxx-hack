@@ -73,7 +73,7 @@ below for the full technical narrative.)
 ### The loop (per phase / PR)
 
 branch per topic → strict module-TDD (RED first for pure fns/parsers; glue/CI/CSS → e2e/dispatch) → gates
-→ push → PR → CI green → squash-merge (owner-authorised) → `git switch main && git pull`
+→ push → PR → CI green → squash-merge (owner-authorised), deleting the branch → `git switch main && git pull`
 → per data/deploy phase: `make deploy` → dispatch `tier3-monitor.yml` → confirm green (+ screenshots if UI).
 
 ### Commands (creds present: root `.env` token-only; account_id in `wrangler.toml`)
@@ -85,7 +85,7 @@ branch per topic → strict module-TDD (RED first for pure fns/parsers; glue/CI/
 
 ### Watch-outs (env quirks — carried from 018, do NOT relearn)
 
-- **an owner-authorised merge override is classifier-gated** — needs a settings.local.json allow-rule or live approval; owner authorized that kind of squash (never touch GitHub rulesets). If auto-blocked, surface to owner.
+- **Merging past branch protection is classifier-gated** — needs a settings.local.json allow-rule or live approval; the owner has authorised it for squash merges (never touch GitHub rulesets). If auto-blocked, surface to owner.
 - **Bash filter denies** `grep`/`ls`/`head`/`tail`/`find`-into-node_modules/`curl`-external and many compound `;`|pipe commands → use `git grep`, `python3` to list dirs, redirect to a log + `Read` a slice, single-purpose commands. Emoji/`×`/unicode in a command trips the filter → commit via `-F <file>`.
 - **`npx` is hook-rewritten to `npm`** → use `rtk proxy npx …`. **markdownlint MD004**: never let a WRAPPED line start with `+`/`-`/`*`.
 - **`release.yml` auto-creates the GH release on tag push** — edit its notes, don't re-create.

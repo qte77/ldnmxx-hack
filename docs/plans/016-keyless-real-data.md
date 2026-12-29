@@ -104,7 +104,7 @@ The rest of this section is the historical arc record.
   (`uv run --directory ../polyfetch-scrape polyfetch fetch <url> --show-body --max-tier curl_cffi`);
   the CLI does NOT follow 3xx (polyfetch#188).
 - **markdownlint MD004:** never let a wrapped line start with `+`/`-`/`*`.
-- **CodeFactor is a REQUIRED check** which no override can bypass; its findings are readable from the PR
+- **CodeFactor is a REQUIRED check**, also for owner-authorised merges; its findings are readable from the PR
   page's embedded model JSON (fetch via polyfetch, key `"Issues":{"List":[…]`).
 - Data honesty: labels/officialLink/attribution live in **reviewed TS** (`registry.ts`), never in
   ingested data; a data slip must not be able to alter copy.

@@ -47,11 +47,11 @@ in 5 sub-phases, sweep each); place-names = fuller curated `data/places.json` **
 
 branch per topic → RED-first (modules only; CSS/wiring → e2e) → gates (`npm --prefix worker|ui run
 lint|typecheck|test` [ui: `build`+`size`] · `uvx ruff@0.15.22 check` + `uvx pytest -q ingest` if ingest touched ·
-semgrep · markdownlint `rtk proxy npx --yes markdownlint-cli2 "<file.md>"`) → push → PR → CI green → squash-merge (owner-authorised) → `git switch main && git pull` → per UI/data phase: deploy (owner) + sweep.
+semgrep · markdownlint `rtk proxy npx --yes markdownlint-cli2 "<file.md>"`) → push → PR → CI green → squash-merge (owner-authorised), deleting the branch → `git switch main && git pull` → per UI/data phase: deploy (owner) + sweep.
 
 ### Watch-outs (carried; do NOT relearn)
 
-- **Deploy + an owner-authorised merge override** are classifier-gated for the agent; owner authorized that kind of squash (never
+- **Deploying and merging past branch protection** are classifier-gated for the agent; the owner has authorised squash merges (never
   touch rulesets). Deploy is an owner action.
 - **exactOptionalPropertyTypes** both tsconfigs; **cyclomatic complexity ≤12/function** (extract a helper —
   e.g. arc-019 `freshnessResponse`). **Size budget JS ≤150KB / CSS ≤8KB gzip** (`ui/scripts/check-bundle-size.mjs`) —

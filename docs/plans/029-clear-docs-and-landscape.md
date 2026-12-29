@@ -16,6 +16,8 @@ refs:
 
 **Goal:** each public surface serves one audience, states each fact once, and matches the code.
 
+**Done:** slice 1 (#423) and slice 2.
+
 **Next step:** the first open slice below.
 
 ## Owner decisions (2026-12-29)
