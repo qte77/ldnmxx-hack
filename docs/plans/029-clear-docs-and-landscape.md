@@ -16,7 +16,7 @@ refs:
 
 **Goal:** each public surface serves one audience, states each fact once, and matches the code.
 
-**Done:** slice 1 (#423) and slice 2.
+**Done:** slice 1 (#423), slice 2 (#425) and slice 3. The site text goes live with the next site deploy.
 
 **Next step:** the first open slice below.
 

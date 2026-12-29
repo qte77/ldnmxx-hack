@@ -27,6 +27,9 @@ All notable changes are documented here (keep-a-changelog; hand-curated).
   outdated claims are gone (the Demo/Live switch, accent variants, zod 3, trace export still planned). The four
   screenshots from before the redesign are removed.
 - `worker/`, `ui/`, `data/` and `usecases/` READMEs: outdated workflow names and features corrected.
+- `ui/public/` text files for agents (`llms.txt`, `index.md`, agent-skills index, MCP server card): corrected against
+  the code. Community pharmacies are not listed, park and heritage results show no date, the scam check runs on
+  made-up firms, and Founder's Copilot uses a model over sample grants.
 - `docs/plans/`, `AGENT_LEARNINGS.md`: machine-specific and privileged commands replaced with neutral wording.
 - `docs/plans/029-clear-docs-and-landscape.md`: new plan for the docs cleanup and a London data landscape page.
 - `docs/plans/028-council-tax-support-guide.md`, `docs/plans/README.md`: new proposed plan for a council tax
