@@ -26,6 +26,8 @@ All notable changes are documented here (keep-a-changelog; hand-curated).
 
 ### Changed
 
+- `data/sources.json`: `redistribute_ok` for Companies House and planning.data.gov.uk is now `conditional`, not `yes`.
+  Their own notes say the licence is disputed (Companies House) or differs per dataset (planning.data.gov.uk).
 - `README.md`, `AGENTS.md`, `docs/architecture.md`, `docs/UserStory.md`, `docs/usecase-workflows.md`,
   `docs/glossary.md`: rewritten in plain language and checked against the code. Hackathon framing, machine paths and
   outdated claims are gone (the Demo/Live switch, accent variants, zod 3, trace export still planned). The four

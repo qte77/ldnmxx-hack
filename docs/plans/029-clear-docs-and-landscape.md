@@ -16,7 +16,7 @@ refs:
 
 **Goal:** each public surface serves one audience, states each fact once, and matches the code.
 
-**Done:** slice 1 (#423), slice 2 (#425), slice 3 (#427) and slice 4. The site text goes live with the next site deploy.
+**Done:** slice 1 (#423), slice 2 (#425), slice 3 (#427) and slice 4 (#428, live). The site text goes live with the next site deploy.
 
 **Next step:** slice 5, which waits for the owner. #426 (the scam check over MCP does not say its firms are made up)
 is an app change outside this plan.

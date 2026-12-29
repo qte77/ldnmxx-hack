@@ -65,8 +65,8 @@ updated is in [`ingest/`](ingest/README.md).
   [user stories](docs/UserStory.md) · [design](docs/design.md) · [glossary](docs/glossary.md)
 - **Work on it:** [engineering practices](docs/engineering-practices.md) · [decisions](docs/adr/README.md) ·
   [plans](docs/plans/README.md) · [changelog](CHANGELOG.md) · [rules for coding agents](AGENTS.md)
-- **London data:** [sources and use cases](https://qte77.github.io/ldnmxx-hack/), a searchable page of public data sources, their
-  licences and ideas for using them ([data files](data/README.md))
+- **London data:** [sources and use cases](https://qte77.github.io/ldnmxx-hack/), a searchable page of data sources, their
+  licences where checked, and ideas for using them ([data files](data/README.md))
 - **Built on:** [agenthud-agui-a2ui](https://github.com/qte77/agenthud-agui-a2ui)
 
 The project began at the Londonmaxxing 003 hackathon in July 2026; its [original submission](docs/archive/submission.md)

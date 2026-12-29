@@ -23,8 +23,9 @@ A "nearest places" workflow needs no engine change:
    official link. The link belongs here, in reviewed code.
 3. **Workflow file:** add `usecases/<id>.json` with `"render": { "mode": "corpus" }` and a tool stage with
    `"exec": "query_corpus", "corpus": "<id>"`. Give it `keywords` so the router can pick it.
-4. **Register it twice:** import the file in `worker/src/usecases.ts` and in `shared/usecaseCatalog.ts`. The home page
-   reads the shared catalogue.
+4. **Register it in three places:** import the file in `worker/src/usecases.ts` and in `shared/usecaseCatalog.ts` (the
+   home page reads this one), and add an entry to `ui/public/.well-known/agent-skills/index.json`. Without that entry the
+   landscape tests and the sources and use cases page build fail.
 5. **Tests:** the shared query and render are already covered, and `usecases.contract.test.ts` checks the new file. A new
    parser needs its own tests.
 
