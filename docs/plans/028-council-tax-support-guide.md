@@ -32,7 +32,7 @@ Everything here was read on 2026-12-29 unless it says otherwise.
 | Scheme links | 32 of 33 boroughs have one (Camden has none). Judged by link and upstream status, 13 of the 32 do not lead to a 2026-27 scheme text: City of London, Barnet, Bexley, Brent, Bromley, Croydon, Greenwich, Hackney, Havering, Lewisham, Southwark, Tower Hamlets, Wandsworth. They are older schemes, summaries, budget reports or general pages. Lambeth is not counted: upstream marks it summary-only, but its link names the 2026-27 scheme. No linked document was opened for this count. |
 | Site access | 24 of 33 borough sites load with a plain fetch, including the three pilots. Not loaded: Barking and Dagenham, Barnet, Camden, Enfield, Greenwich, Hammersmith and Fulham, Haringey (a 503, may be temporary), Hillingdon (redirects to another host, not followed), Lambeth. |
 | Claim pages | A quick probe found a likely claim page for 11 boroughs, Ealing included. None is verified yet. |
-| Worked examples | The scheme texts of Ealing, Merton and Newham contain none (keyword search over the full text of all three). Redbridge's public summary has two: one working-age, one pension-age. Ealing's website lists an example page, but its content did not load. |
+| Worked examples | The scheme texts of Ealing, Merton and Newham contain none (keyword search over the full text of all three). Redbridge's public summary has two: one working-age, one pension-age. Ealing's website has one more (see the trial result below). |
 | Overlap | Upstream's `axiom-oracles` has a council tax suite with eight cases, three of them English working-age ones. None of the eight has a recorded answer yet. Its notes say entitledto's terms bar systematic collection without written consent; we could not load those terms to confirm. |
 | Calculators | Ealing links to a third-party calculator, whose terms we could not find. Treat council calculators as not usable until their terms are read. |
 
@@ -87,13 +87,14 @@ original pages and compared them with rulespec-uk at `6e6647d`. **The rules engi
 toolchain), so every match below is a reading by hand.
 
 **Count:** 12 published examples from 4 of the 9 encoded London boroughs. Three are for an adopted 2026-27 scheme. None
-gives every input the rules need, so none tests a whole award.
+gives every input the rules need, so none tests a whole award. "Match" below covers only the part named in that row;
+under the rules above, no example counts as a match for a council's whole scheme.
 
 | Council | Examples | What could be compared | Outcome |
 |---|---|---|---|
 | [Ealing](https://www.ealing.gov.uk/info/201355/housing_benefit_and_council_tax_reduction/2121/council_tax_reduction_scheme/3) | 1, adopted | Every printed step: 50% rate, £8.35 deduction, £16.71 a week | Match |
 | [Redbridge](https://www.redbridge.gov.uk/media/gleawsfi/council-tax-reduction-scheme-2026-2027-on-redbridge-web-page.pdf), working age | 1, adopted | The subtraction, and that £10.59 is an encoded deduction | Match |
-| Redbridge, pension age (same document) | 1, adopted | 20% taper and subtraction, under the national rules | Match, but see below |
+| Redbridge, pension age (same document) | 1, adopted | 20% taper and subtraction, under the national rules, which are on a waiver | Match, but see below |
 | [Merton](https://www.merton.gov.uk/council-tax-benefits-and-housing/benefits/council-tax-support/calculating-council-tax-support) | 1, year not stated | 20% taper and subtraction. Merton's rules are on a waiver | Match; not evidence for 2026-27 |
 | [Kensington and Chelsea](https://consult.rbkc.gov.uk/resources/council-tax-reduction-scheme/consult_view) | 8, consultation options | The 90% support rate, in the four examples for the option adopted later | Rate matches; not evidence for the adopted scheme |
 | Harrow, Hillingdon, Kingston, Newham, Westminster | 0 | Nothing | No independent example in the documents we could open |
@@ -101,8 +102,9 @@ gives every input the rules need, so none tests a whole award.
 - **Redbridge's pension-age example** deducts £5.60, but the deduction table in the same document has £5.20 and no £5.60.
   The example may be out of date. It does not show an error in the encoded rules.
 - **Ealing's example** calls its first step 2025/2026, although it is for 2026-27.
-- **Did not load:** some committee papers of Ealing, Kingston and Westminster, and one Newham budget appendix. They could
-  hold more examples.
+- **Did not load:** some committee papers of Ealing, Kingston and Westminster, and one Newham budget appendix.
+  Some web pages and consultation documents returned "not found", including Hillingdon's and Ealing's. They could hold
+  more examples.
 
 **Reading of the result:** published examples are too few and too incomplete to check whole awards. The recommendation
 for slice 3 is to stop part B here and put the effort into the guide.
