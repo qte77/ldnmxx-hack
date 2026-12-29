@@ -35,8 +35,8 @@ who to talk to → incorporate). **Track A** = voice → step-free TfL route. Re
 - **Enter plan mode before implementing** → **strict TDD** (write the module test first) → **lint + sec** gate.
 - Test **modules only** (`useAgentSSE`, worker `/run`, `runStages`, ingest parsers) — never glue/scaffold or
   one-shot scripts.
-- Branch per topic → Conventional Commits → CI-gated PR → prune. Identity: **noreply**, `--no-gpg-sign`,
-  prefix git/gh with `env -u GH_TOKEN -u GITHUB_TOKEN`. Secrets are **Worker secrets only**.
+- Branch per topic → Conventional Commits → CI-gated PR → prune. Identity: **noreply**, signing as set by the owner,
+  git/gh credentials as set by the owner. Secrets are **Worker secrets only**.
 
 ### Start here — Phase 1 (get E2E green, keyless)
 
@@ -230,7 +230,7 @@ Everything else in Phase 1 is agenthud copied in **verbatim**. Green = SPA → `
   gitleaks + Semgrep (`p/typescript`). **SHA-pin all actions** + explicit least-privilege `permissions:`
   (copy agenthud). Dependabot for deps.
 - **Delivery:** branch per topic → Conventional Commits → CI-gated PR → prune. Identity noreply,
-  `--no-gpg-sign`, prefix git/gh `env -u GH_TOKEN -u GITHUB_TOKEN`. Confirm the `qte77/ldnmxx-hack` remote before push.
+  signing as set by the owner, git/gh credentials as set by the owner. Confirm the `qte77/ldnmxx-hack` remote before push.
 
 ## Verification (keyless, E2E)
 

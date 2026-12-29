@@ -33,7 +33,7 @@ console **Arize span per stage** was kept.
 - **Reuse agenthud verbatim** (`A2UISurface`, `applyA2UIEvent`, `contract`, `DashboardShell`, `EventStream`).
   **Built-in A2UI cards only** (no AG Grid). **Console Arize emitter from run #1** (keyless, `wrangler tail`).
 - **Delivery:** branch `feat/phase1-foundation` → commit by topic → CI-gated PR on `qte77/ldnmxx-hack`.
-  Identity: noreply, `--no-gpg-sign`, prefix git/gh `env -u GH_TOKEN -u GITHUB_TOKEN`. Confirm the remote first.
+  Identity: noreply, signing as set by the owner, git/gh credentials as set by the owner. Confirm the remote first.
 - **Done when:** SPA → `/run` SSE → opportunity cards render **+ a span per stage in `wrangler tail`**; a bad
   batch shows a HUD error (never-silent-blank); `npm test` (ui + worker) + CI green.
 
@@ -186,4 +186,4 @@ surfaces a **HUD error** (never-silent-blank). `npm test` green in `ui/` + `work
   singular, typed literals, acyclic); never-silent-blank. `AgentEvent = {type:string; text?:string; a2uiMessages?:unknown[]}`.
 - **Worker tests = plain-vitest `worker.fetch(req, env)`** (NOT miniflare).
 - **Delivery:** branch `feat/phase1-foundation` → commit by topic → CI-gated PR on `qte77/ldnmxx-hack`;
-  identity noreply, `--no-gpg-sign`, prefix git/gh `env -u GH_TOKEN -u GITHUB_TOKEN`. Confirm the remote before push.
+  identity noreply, signing as set by the owner, git/gh credentials as set by the owner. Confirm the remote before push.

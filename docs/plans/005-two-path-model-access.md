@@ -55,7 +55,7 @@ prompt-injection guard, per-IP rate-limiting, and real **Arize** tracing on ever
 - Browser-BYOK is **founders-only** (`on-it` stays canned on the Worker). It renders the model's raw grants —
   no staged events / no incorporate card on that path (documented tradeoff; fast-follow to add).
 - **`docs/submission.md` is PARKED** — do not edit.
-- Identity: GitHub noreply, `--no-gpg-sign`, prefix git/gh with `env -u GH_TOKEN -u GITHUB_TOKEN`. Secrets are
+- Identity: GitHub noreply, signing as set by the owner, git/gh credentials as set by the owner. Secrets are
   Worker-only. Bash denies `grep|ls|head|tail|cat|find|curl` — use Read/Glob + `git`.
 
 ### Current live state (as of 2026-07-06)
@@ -138,14 +138,14 @@ deferred set (**#6–#13**).
 
 Plan mode before implementing · strict TDD (module tests only) · lint + security gate. Branch per topic →
 Conventional Commit → CI-gated PR → **squash-on-green** → prune. Identity: GitHub noreply,
-`--no-gpg-sign`, prefix git/gh with `env -u GH_TOKEN -u GITHUB_TOKEN`. Secrets are `.env`/`.dev.vars`
+signing as set by the owner, git/gh credentials as set by the owner. Secrets are `.env`/`.dev.vars`
 only (gitignored). `docs/submission.md` is PARKED.
 
 Minimize using our own key; maximize reuse of the base `qte77/agenthud-agui-a2ui`;
 **share** cross-cutting code; both paths carry **rate-limiting** + a **prompt-injection guard**; **Arize
 spans every path** (pulls in + closes **#21**). Phased **4 PRs**, each its own strict-TDD PR with a check-in
 (NOT one mega-PR). `submission.md` PARKED. Standard workflow: branch → Conventional Commit → CI-gated PR →
-squash → prune; git identity noreply, `--no-gpg-sign`, prefix git/gh with `env -u GH_TOKEN -u GITHUB_TOKEN`.
+squash → prune; git identity noreply, signing as set by the owner, git/gh credentials as set by the owner.
 
 ## Status (2026-07-08) — SHIPPED
 

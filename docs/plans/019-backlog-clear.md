@@ -73,7 +73,7 @@ below for the full technical narrative.)
 ### The loop (per phase / PR)
 
 branch per topic → strict module-TDD (RED first for pure fns/parsers; glue/CI/CSS → e2e/dispatch) → gates
-→ push → PR → CI green → `gh pr merge <n> --squash --admin --delete-branch` → `git switch main && git pull`
+→ push → PR → CI green → squash-merge (owner-authorised) → `git switch main && git pull`
 → per data/deploy phase: `make deploy` → dispatch `tier3-monitor.yml` → confirm green (+ screenshots if UI).
 
 ### Commands (creds present: root `.env` token-only; account_id in `wrangler.toml`)
@@ -85,7 +85,7 @@ branch per topic → strict module-TDD (RED first for pure fns/parsers; glue/CI/
 
 ### Watch-outs (env quirks — carried from 018, do NOT relearn)
 
-- **`gh pr merge --admin` is classifier-gated** — needs a settings.local.json allow-rule or live approval; owner authorized `--admin` squash (never touch GitHub rulesets). If auto-blocked, surface to owner.
+- **an owner-authorised merge override is classifier-gated** — needs a settings.local.json allow-rule or live approval; owner authorized that kind of squash (never touch GitHub rulesets). If auto-blocked, surface to owner.
 - **Bash filter denies** `grep`/`ls`/`head`/`tail`/`find`-into-node_modules/`curl`-external and many compound `;`|pipe commands → use `git grep`, `python3` to list dirs, redirect to a log + `Read` a slice, single-purpose commands. Emoji/`×`/unicode in a command trips the filter → commit via `-F <file>`.
 - **`npx` is hook-rewritten to `npm`** → use `rtk proxy npx …`. **markdownlint MD004**: never let a WRAPPED line start with `+`/`-`/`*`.
 - **`release.yml` auto-creates the GH release on tag push** — edit its notes, don't re-create.
@@ -95,8 +95,8 @@ branch per topic → strict module-TDD (RED first for pure fns/parsers; glue/CI/
 
 ### Conventions (hard)
 
-Conventional Commits · noreply (`qte77` / `93844790+qte77@users.noreply.github.com`) · `--no-gpg-sign` ·
-`env -u GH_TOKEN -u GITHUB_TOKEN` on git/gh · squash-`--admin` on green (never modify rulesets) · prune.
+Conventional Commits · noreply (`qte77` / `93844790+qte77@users.noreply.github.com`) · signing as set by the owner ·
+git/gh credentials as set by the owner · owner-authorised squash on green (never modify rulesets) · prune.
 
 ## Context (why)
 
@@ -281,7 +281,7 @@ Lines are approximate (they drift); the function/anchor names are exact. Verifie
 
 Branch per topic → strict module-TDD (RED first; glue/CSS/copy/CI → e2e/dispatch) → gates (`npm --prefix
 worker|ui …` lint/typecheck/test[/build/size] · `uvx ruff@0.15.22 check` · `uvx pytest -q ingest` · semgrep
-· markdownlint via `rtk proxy npx … <files>`) → push → PR → CI green → squash-`--admin` on green → `git
+· markdownlint via `rtk proxy npx … <files>`) → push → PR → CI green → owner-authorised squash on green → `git
 switch main && git pull` → per data/deploy phase: `make deploy` + tier3 sweep. Creds repo-self-contained
-(`.env` token-only). Conventional Commits · noreply · `--no-gpg-sign` · `env -u GH_TOKEN -u GITHUB_TOKEN`.
+(`.env` token-only). Conventional Commits · noreply · signing as set by the owner · git/gh credentials as set by the owner.
 See this plan's Handoff section above for onboarding + the env watch-outs.

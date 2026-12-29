@@ -104,7 +104,7 @@ The rest of this section is the historical arc record.
   (`uv run --directory ../polyfetch-scrape polyfetch fetch <url> --show-body --max-tier curl_cffi`);
   the CLI does NOT follow 3xx (polyfetch#188).
 - **markdownlint MD004:** never let a wrapped line start with `+`/`-`/`*`.
-- **CodeFactor is a REQUIRED check** `--admin` cannot bypass; its findings are readable from the PR
+- **CodeFactor is a REQUIRED check** which no override can bypass; its findings are readable from the PR
   page's embedded model JSON (fetch via polyfetch, key `"Issues":{"List":[…]`).
 - Data honesty: labels/officialLink/attribution live in **reviewed TS** (`registry.ts`), never in
   ingested data; a data slip must not be able to alter copy.
@@ -112,7 +112,7 @@ The rest of this section is the historical arc record.
 ### Conventions (hard — unchanged)
 
 Conventional Commits · noreply (`qte77` / `93844790+qte77@users.noreply.github.com`) ·
-`--no-gpg-sign` · `env -u GH_TOKEN -u GITHUB_TOKEN` on git/gh · SHA-pin new Actions (pins to copy
+signing as set by the owner · git/gh credentials as set by the owner · SHA-pin new Actions (pins to copy
 are in the plan's CI section) · KISS/DRY/YAGNI/AHA · worker stays TS 6 · strict module-TDD only.
 
 > Plan 015 CLOSED at ≈90% (W6 D1 store, licence gate, W5·B1 monitor, v1.4.0 live+verified); its only

@@ -51,10 +51,9 @@ is below in this same plan. Predecessor: `013-ui-pivot-security-brand-e2e.md` (d
 
 ### Conventions (hard — unchanged)
 
-- Branch-per-topic → Conventional Commits → push → **squash-merge `--admin` ONLY on green CI+tests** →
-  **prune** remote+local. `env -u GH_TOKEN -u GITHUB_TOKEN` on git/gh · noreply identity
-  (`qte77` / `93844790+qte77@users.noreply.github.com`) · `--no-gpg-sign` (rebase too:
-  `-c commit.gpgsign=false`) · SHA-pin new Actions · KISS/DRY/YAGNI · assume strict lint+typing+sec.
+- Branch-per-topic → Conventional Commits → push → **squash-merge (owner-authorised) ONLY on green CI+tests** →
+  **prune** remote+local. git/gh credentials as set by the owner · noreply identity
+  (`qte77` / `93844790+qte77@users.noreply.github.com`) · signing as set by the owner · SHA-pin new Actions · KISS/DRY/YAGNI · assume strict lint+typing+sec.
 - **Strict module-TDD**: tests first for load-bearing MODULES only, never config/glue/CSS. S5 = config →
   no new tests (verified by build + existing suites + lint/typecheck).
 
@@ -271,8 +270,8 @@ the worker route). `Makefile` (**D: stale deploy/demo/dev/seed**).
 - **Order:** 0 (this) → P1–P3 → S1–S2 → U1–U3 → S3–S4 (isolated) → I → D → S5 (each knob its own PR). Batch
   UI redeploys; a final redeploy from main + e2e gate to close.
 - **Conventions (hard):** branch-per-topic + commit-by-topic → Conventional Commits → push → squash-merge
-  `--admin` **only when CI + tests green** (user runs the merge; **never modify rulesets**) → **prune stale
-  remote + local branches**. `env -u GH_TOKEN -u GITHUB_TOKEN` on git/gh · noreply · `--no-gpg-sign` ·
+  (owner-authorised) **only when CI + tests green** (user runs the merge; **never modify rulesets**) → **prune stale
+  remote + local branches**. git/gh credentials as set by the owner · noreply · signing as set by the owner ·
   SHA-pin new Actions · KISS/DRY/YAGNI/AHA · assume strict lint + typing + security.
 - **TDD scope:** test FIRST to model behavior — **only non-trivial tests, only for load-bearing MODULES**,
   never scripts/glue/CSS/config. So P (config) + S (eslint/tsconfig/CI) get **no new tests** (verified by

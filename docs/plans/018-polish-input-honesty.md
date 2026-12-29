@@ -52,11 +52,11 @@ below.
 ### The loop (per phase / PR)
 
 branch per topic → strict module-TDD (RED first; glue/CSS/copy → e2e+axe) → gates → push → open PR →
-CI green → `gh pr merge <n> --squash --admin --delete-branch` → `git switch main && git pull` →
+CI green → squash-merge (owner-authorised) → `git switch main && git pull` →
 `make deploy` → dispatch `tier3-monitor.yml` → download artifact → confirm green + eyeball
 screenshots.
 
-### Commands (creds present: root `.env` token-only; account_id in `wrangler.toml`; prefix git/gh with `env -u GH_TOKEN -u GITHUB_TOKEN`)
+### Commands (creds present: root `.env` token-only; account_id in `wrangler.toml`; git/gh credentials as set by the owner)
 
 - Gates: `npm --prefix worker run lint|typecheck` · `npm --prefix worker test -- --run` · `npm --prefix ui run lint|typecheck|build|size` · `npm --prefix ui test -- --run` · `uvx ruff@0.15.22 check` · `uvx pytest -q ingest`. Markdownlint (CI form): `rtk proxy npx --yes markdownlint-cli2 "<file.md>"` (raw `npx` is hook-rewritten → use `rtk proxy`; pass explicit files, the `**/*.md` glob lints node_modules locally).
 - Deploy: `make deploy`. Live sweep (local patchright OOMs → CI): `gh workflow run tier3-monitor.yml`, `gh run watch <id> --exit-status --compact`, `gh run download <id> --name tier3-results --dir <dir>` (screens named `{config}-{shot}.png`, e.g. `desktop-01-load.png`).
@@ -64,7 +64,7 @@ screenshots.
 
 ### Watch-outs (env quirks — do not relearn)
 
-- **`gh pr merge --admin` is classifier-gated** — needs a settings.local.json allow-rule or live approval; owner authorized `--admin` squash (never touch GitHub rulesets). If auto-blocked, surface to owner.
+- **an owner-authorised merge override is classifier-gated** — needs a settings.local.json allow-rule or live approval; owner authorized that kind of squash (never touch GitHub rulesets). If auto-blocked, surface to owner.
 - **Bash filter denies** `grep`/`ls`/`head`/`tail`/`find`-into-node_modules/curl-to-external-URL and many compound `;`|pipe commands → use `git grep`, `python3` to list dirs, redirect to a log + `Read` a slice, single-purpose commands. Emoji/`×`/unicode in a command can trip the filter → commit via `-F <file>`.
 - **markdownlint MD004**: never let a WRAPPED changelog line start with `+`/`-`/`*`.
 - **exactOptionalPropertyTypes** both tsconfigs; **cyclomatic complexity ≤12/function** (P4 + P5 both hit it → extract a helper / subcomponent, e.g. P5's `Hero`).
@@ -74,8 +74,8 @@ screenshots.
 
 ### Conventions (hard)
 
-Conventional Commits · noreply (`qte77` / `93844790+qte77@users.noreply.github.com`) · `--no-gpg-sign` ·
-`env -u GH_TOKEN -u GITHUB_TOKEN` on git/gh · squash-`--admin` on green (never modify rulesets) · prune.
+Conventional Commits · noreply (`qte77` / `93844790+qte77@users.noreply.github.com`) · signing as set by the owner ·
+git/gh credentials as set by the owner · owner-authorised squash on green (never modify rulesets) · prune.
 
 ## Context (why)
 
@@ -213,6 +213,6 @@ bug a release shouldn't carry. Owner overrides at any point.
 
 Branch per topic → strict module-TDD (RED first; modules only, glue/CSS/copy → e2e) → gates
 (`make test` + tsc + eslint worker/shared/ui + ruff + markdownlint + semgrep) → push → squash-merge on
-green (`--admin`, never touch rulesets) → prune. Per phase: deploy → MIME pre-flight → sweep →
+green (owner-authorised, never touch rulesets) → prune. Per phase: deploy → MIME pre-flight → sweep →
 `runs.jsonl` (honest FAILs kept). Creds are repo-self-contained (`.env`; no `~/.cf-token`; account_id in
-`wrangler.toml`). Conventional Commits · noreply · `--no-gpg-sign` · `env -u GH_TOKEN -u GITHUB_TOKEN`.
+`wrangler.toml`). Conventional Commits · noreply · signing as set by the owner · git/gh credentials as set by the owner.

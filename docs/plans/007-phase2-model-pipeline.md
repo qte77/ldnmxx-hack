@@ -122,8 +122,8 @@ browser-BYOK multi-stage parity (new note), KV corpus (#13), Track-A live tools 
 
 Plan mode before implementing · strict TDD (module tests only — not glue/one-shot scripts) · lint +
 semgrep gate. Branch per topic → Conventional Commit → CI-gated PR → **squash-on-green** → prune. PR bodies
-via `--body-file` (backticks in `--body` shell-substitute). Identity: GitHub noreply, `--no-gpg-sign`,
-prefix git/gh with `env -u GH_TOKEN -u GITHUB_TOKEN`. Secrets are `.env`/`.dev.vars` only (gitignored);
+via `--body-file` (backticks in `--body` shell-substitute). Identity: GitHub noreply, signing as set by the owner,
+git/gh credentials as set by the owner. Secrets are `.env`/`.dev.vars` only (gitignored);
 scraped data ToU-gated (`data/real/` gitignored, only synthetic `data/demo/` committed).
 `docs/submission.md` is PARKED.
 
@@ -287,8 +287,7 @@ Once the pipeline is corpus-agnostic, adding a usecase is a JSON + data drop. **
 
 ## Workflow
 Branch per PR (topic branch) → **commit by topic** → CI-gated PR → **squash-merge on green** (all CI +
-tests pass) → **prune stale remote + local branches**. Identity: GitHub noreply, `--no-gpg-sign`, prefix
-git/gh with `env -u GH_TOKEN -u GITHUB_TOKEN`. Strict TDD (module tests first, only load-bearing modules —
+tests pass) → **prune stale remote + local branches**. Identity: GitHub noreply, signing as set by the owner, git/gh credentials as set by the owner. Strict TDD (module tests first, only load-bearing modules —
 not glue/one-shot scripts); lint + semgrep gates. PR bodies via `--body-file` (backticks in `--body`
 shell-substitute → `:free: command not found`). `docs/submission.md` PARKED.
 

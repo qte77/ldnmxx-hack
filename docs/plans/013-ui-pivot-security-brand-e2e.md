@@ -32,7 +32,7 @@ states) · `F` strict security review. **8 items.** **Do 0 then A first** (A is 
 
 ### First actions
 
-1. **#75:** confirm green (deploy-fix commits `1c7db78`/`b1f40ca`/`29a28c3`) → squash-merge `--admin` → main, prune
+1. **#75:** confirm green (deploy-fix commits `1c7db78`/`b1f40ca`/`29a28c3`) → squash-merge (owner-authorised) → main, prune
    `feat/cf-pages-deploy`. Branch all A–F off updated main; **redeploy from main**.
 2. **A** on `feat/security-worker-only`: TDD test FIRST (browser `run()` always hits `/api/run`, never `openrouter`),
    then delete `liveAgent.ts`(+test) + `runByokPath`/`useByok`, drop `VITE_BYOK` prefill, remove `@ai-sdk/openai`+`ai`
@@ -43,8 +43,8 @@ states) · `F` strict security review. **8 items.** **Do 0 then A first** (A is 
 
 - **Strict module-TDD**: tests FIRST to model expected behavior; **only non-trivial tests, for modules — NOT
   scripts/glue/CSS/config** (e.g. the e2e harness = a script, no unit tests). Assume strict **lint + typing + sec**.
-- **Branch-per-topic** · Conventional Commits · `env -u GH_TOKEN -u GITHUB_TOKEN` on git/gh · noreply + `--no-gpg-sign`
-  · SHA-pin new Actions · **push + squash-merge (`--admin`) on green CI/tests** · **prune stale remote+local branches**
+- **Branch-per-topic** · Conventional Commits · git/gh credentials as set by the owner · noreply + signing as set by the owner
+  · SHA-pin new Actions · **push + squash-merge (owner-authorised) on green CI/tests** · **prune stale remote+local branches**
   · KISS/DRY/YAGNI · surface each green PR · agent can't self-merge except the standing squash-on-green authorization.
 - **After each major step**: emit a **concise** progress block (not verbose) + reprint the table only on a status flip.
 
@@ -126,7 +126,7 @@ landing deferred to **013b (#88)**.
 ---
 
 ## 0. Prereq — merge #75 → main
-Verify #75 green (deploy-fix commits `1c7db78`/`b1f40ca`/`29a28c3`), squash-merge (`--admin`) → main, prune
+Verify #75 green (deploy-fix commits `1c7db78`/`b1f40ca`/`29a28c3`), squash-merge (owner-authorised) → main, prune
 `feat/cf-pages-deploy` (remote+local). Clean (#75 didn't touch `App.tsx`; main's de-Tracked one wins). **All A–F
 branch off updated main; redeploy from main.**
 
@@ -315,9 +315,8 @@ render=RenderOptions(record_video_dir=...))` (NOT render_session); headless-only
 
 ## Conventions (hard)
 Strict module-TDD (tests FIRST, model expected behavior; **only non-trivial tests, modules — NOT scripts/glue/CSS/
-config**) · strict lint + typing + security every change · branch-per-topic + Conventional Commits · `env -u GH_TOKEN
--u GITHUB_TOKEN` on git/gh · noreply + `--no-gpg-sign` · SHA-pin new Actions · **push + squash-merge on green CI/tests**
-(`--admin`) · **delete stale remote+local branches** · KISS/DRY/YAGNI · surface each green PR.
+config**) · strict lint + typing + security every change · branch-per-topic + Conventional Commits · git/gh credentials as set by the owner · noreply + signing as set by the owner · SHA-pin new Actions · **push + squash-merge on green CI/tests**
+(owner-authorised) · **delete stale remote+local branches** · KISS/DRY/YAGNI · surface each green PR.
 
 ## Verification
 `make test` + `tsc --noEmit` (ui+worker) + `eslint` + markdownlint + CI/CodeQL green per PR. A: no `openrouter` 401
