@@ -13,7 +13,7 @@ file per arc.
 | # | Plan | State |
 |---|---|---|
 | 028 | [Council tax support guide](028-council-tax-support-guide.md) | proposed — assessment only; guide for 33 boroughs plus a small answer-key trial; waits on owner decisions |
-| 027 | [Maintenance backlog](027-maintenance-backlog.md) | open — 4 rows (live-sweep flake, area-aware card taps, minimatch alerts, jsx-a11y upstream); row 3 shipped, row 2 code in #390 (live check after deploy) |
+| 027 | [Maintenance backlog](027-maintenance-backlog.md) | open — rows 1-3 done; row 4 (jsx-a11y) waits on an upstream release |
 | 026 | [Design parity completion](026-design-parity-completion.md) | closed — shipped + deployed (v2.1.0) |
 | 025 | [Agent-native MCP surface](025-agent-native-mcp-surface.md) | closed — shipped + deployed (v2.1.0) |
 | 024 | [App shell redesign](024-app-shell-redesign.md) | closed — shipped + deployed (v2.0.0) |

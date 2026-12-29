@@ -13,6 +13,8 @@ artifacts, published to the rolling release tag **`corpus-data`**. The Worker's 
 (min-rows + the registry-attribution licence gate) → atomic swap → `corpus_meta` stamp. **No CF
 credential ever enters CI; no GitHub credential ever enters the Worker** (the release is public).
 
+Run it by hand with `python ingest/seed.py --out <dir>`. `--out` is where the artifacts are written (default `dist`).
+
 ## Sources → artifacts
 
 | Source | Parser | Artifact | Feeds |
