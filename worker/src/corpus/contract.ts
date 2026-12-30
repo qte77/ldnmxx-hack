@@ -25,7 +25,7 @@ export interface CorpusLabels {
   officialLink: { text: string; url: string };
   emptyInvalidHint: string; // shown when the input was not a valid postcode
   emptyUnknownHint: string; // shown when the postcode is valid but the corpus has nothing for it
-  // #424: what people may expect here that the live data does not hold. Shown with every located answer.
+  // #424: what people may expect here that the live data does not hold. Shown with every answer.
   coverageNote?: string;
   // P1 (#182): the corpus's licence-obligation strings (data/sources.json redistribute_note),
   // rendered as caption lines on the disclaimer card. Reviewed TS like every label — never

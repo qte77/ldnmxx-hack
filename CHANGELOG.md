@@ -28,7 +28,7 @@ All notable changes are documented here (keep-a-changelog; hand-curated).
 
 - Care, wander and food hygiene answers now say when the live records are unavailable and the committed sample
   answered instead: first line of the result card, and `notice` plus `sampleData` in the MCP answer (#432). An empty
-  live answer no longer says "No sample services".
+  live answer no longer says "No sample services", and a miss in the sample says it could not check.
 - Pharmacies: the app text no longer says they are covered, every care answer says they are not listed and points to
   the NHS search, and the care sample no longer contains any (#424).
 - `data/sources.json` and `data/usecase-catalog.json` rechecked at the official sites on 29 December 2026. Many sources
