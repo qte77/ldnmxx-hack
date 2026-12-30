@@ -2,7 +2,7 @@
 title: "Plan 029 — clear docs and a public London data landscape"
 type: plan
 updated: 2026-12-29
-status: "OPEN — slices 1-4 accepted 2026-12-29"
+status: "OPEN — slices 1-5 accepted 2026-12-29"
 refs:
   - docs/architecture.md
   - docs/deploy-cloudflare.md
@@ -18,8 +18,8 @@ refs:
 
 **Done:** slice 1 (#423), slice 2 (#425), slice 3 (#427) and slice 4 (#428, live). The site text goes live with the next site deploy.
 
-**Next step:** slice 5, which waits for the owner. #426 (the scam check over MCP does not say its firms are made up)
-is an app change outside this plan.
+**Next step:** slice 5, accepted on 2026-12-29: recheck every source and use case status at the official sites and
+add licences where the terms are public. Companies House and planning.data.gov.uk stay `conditional` (owner decision).
 
 ## Owner decisions (2026-12-29)
 
@@ -27,6 +27,8 @@ is an app change outside this plan.
    `data/usecase-catalog.json`, showing licences, gaps and last-checked dates.
 2. **Docs cleanup:** start now. App behaviour and the homepage design stay unchanged.
 3. **Old plans:** redact operator commands only; leave the rest of each plan as it is.
+4. **Data refresh (slice 5):** recheck all sources and use case statuses at the official sites and add licences where
+   the terms are public. Companies House and planning.data.gov.uk stay `conditional`.
 
 ## Who each surface is for
 
@@ -46,7 +48,7 @@ is an app change outside this plan.
 | 2 | Old plans: redact operator commands | agent | A search for the banned commands finds none in `docs/`; no other plan text changed |
 | 3 | Site text: `llms.txt`, `index.md`, agent-skills index | agent | Founder's Copilot is described the same way as in the README and the code |
 | 4 | Landscape page on GitHub Pages | agent; strongest-tier review for the workflow | Tests written first; the page is live, needs no outside scripts or fonts, and shows each entry's last-checked date |
-| 5 | Refresh the landscape data | owner | Sources and use case statuses checked again and dated |
+| 5 | Refresh the landscape data | agent | Sources and use case statuses checked again and dated |
 
 ## Out of scope
 

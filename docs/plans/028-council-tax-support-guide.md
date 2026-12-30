@@ -2,7 +2,7 @@
 title: "Plan 028 — council tax support: a guide for 33 boroughs and an independent answer key"
 type: plan
 updated: 2026-12-29
-status: "OPEN — answer-key examples collected and read by hand; guide not started; no code yet"
+status: "OPEN — answer key stopped after its trial; guide not started; no code yet"
 refs:
   - docs/plans/011-benefits-copilot-wayfinder.md (the wayfinder boundary this plan depends on)
   - docs/adr/0001-general-workflow-engine.md
@@ -13,13 +13,14 @@ refs:
 
 ## Handoff (read this first)
 
-**Status:** assessed 2026-12-29. Nothing is built. The answer-key trial (slice 2) has its examples, compared by
-hand only; see [Trial result](#trial-result-2026-12-29).
+**Status:** assessed 2026-12-29. The guide is not built. The answer-key trial (slice 2) is finished, compared by hand
+only, and the owner stopped part B after it; see [Trial result](#trial-result-2026-12-29).
 
-**Verdict:** build the guide (part A). Run the answer key (part B) as a small trial first, because published
-worked examples are rare. We do not encode councils; that work belongs to rulespec-uk.
+**Verdict:** build the guide (part A). The answer key (part B) ended with its trial, because published worked
+examples are rare. We do not encode councils; that work belongs to rulespec-uk.
 
-**Next step:** slice 1 (enter plan mode before writing code), and the owner's decision in slice 3.
+**Next step:** slice 1 (enter plan mode before writing code). The owner decided slice 3 on 2026-12-29: part B stops
+here, so slice 5 is dropped.
 
 ## What the check found
 
@@ -106,8 +107,8 @@ under the rules above, no example counts as a match for a council's whole scheme
   Some web pages and consultation documents returned "not found", including Hillingdon's and Ealing's. They could hold
   more examples.
 
-**Reading of the result:** published examples are too few and too incomplete to check whole awards. The recommendation
-for slice 3 is to stop part B here and put the effort into the guide.
+**Reading of the result:** published examples are too few and too incomplete to check whole awards. The owner
+stopped part B here on 2026-12-29 (slice 3); the effort goes into the guide.
 
 ## Work, in order
 
@@ -115,9 +116,9 @@ for slice 3 is to stop part B here and put the effort into the guide.
 |---|---|---|---|
 | 1 | Guide for Ealing, Merton and Newham | agent | Tests written first; three claim links verified; no-verdict wording checked by a test; accessibility check passes |
 | 2 | Answer-key trial: Redbridge, Ealing's example page, then a search across the other seven encoded London boroughs | agent | Each example found is run through the engine or marked "not testable" with the reason; the number of usable examples is known, even if it is zero |
-| 3 | Decision on part B | owner | Owner continues, narrows or stops it, based on the count from slice 2 |
+| 3 | Decision on part B | owner | Done 2026-12-29: stopped, the effort goes into the guide |
 | 4 | Guide for the other 30 boroughs | agent | 33 of 33 claim links verified; every record has a source state. If any link stays `not checked`, the slice stays open and the owner decides |
-| 5 | Answer key for the other encoded councils (only if slice 3 says yes) | owner: slice 3; then agent | Every one of the 100 has examples or "no independent example"; every mismatch is classed |
+| 5 | Dropped by slice 3: answer key for the other encoded councils | none | n/a |
 
 Slices 1 and 2 are independent of each other. Schemes are reset each 1 April, so every record needs a new check after
 1 April 2027.
@@ -134,10 +135,9 @@ Slices 1 and 2 are independent of each other. Schemes are reset each 1 April, so
 ## Owner decisions (2026-12-29)
 
 1. **Plan 011's boundary:** accepted for this feature: wayfinder, not adjudicator.
-2. **Part B:** small trial first (slice 2), then decide using the count.
+2. **Part B:** small trial first (slice 2), then decide using the count. Decided later the same day: stop it here.
 3. **Blocked sites:** "use polyfetch for blocked sites". This covers the nine sites listed above.
-4. **Still open:** asking calculator providers for written consent. Not needed for slices 1 and 2; until then, no
-   calculator is used.
+4. **No longer needed:** asking calculator providers for written consent. Only part B would have used it.
 
 ## Risks
 

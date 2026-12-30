@@ -11,6 +11,9 @@ date: 2026-09-19
 **Accepted** (2026-09-19), shipping with **plan 025** ("Agent-native surface: a real MCP server").
 Extends [ADR 0003](0003-no-agent-framework.md) — does not reopen it.
 
+**Note (2026-12-30, #426):** the scam check is deterministic but runs on made-up firms, so "real, not-demo" below does
+not hold for it. It stays as a tool, and its description and every answer now say so.
+
 ## Context
 
 `agent-readiness-kit`'s scan of sortmy.london (23/F baseline, [issue #305](https://github.com/qte77/ldnmxx-hack/issues/305))

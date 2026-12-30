@@ -60,12 +60,12 @@ describe("handleMcp — protocol", () => {
     expect(result(json).capabilities).toEqual({ tools: {} });
   });
 
-  it("answers tools/list with exactly the 4 real, deterministic usecases (ADR 0007)", async () => {
+  it("answers tools/list with exactly the 4 deterministic usecases (ADR 0007)", async () => {
     const { json } = await rpc({ jsonrpc: "2.0", id: 2, method: "tools/list" });
     const tools = result(json).tools ?? [];
     const names = tools.map((t) => t.name);
     expect(names).toEqual(["sort_my_care", "sort_my_wander", "sort_my_scam_check", "sort_my_food_hygiene"]);
-    // sort-my-route / founders-copilot never appear — no keywords, never fabricate a demo as real.
+    // sort-my-route / founders-copilot never appear — no keywords. The scam check's sample label: sampleLabel.test.ts.
     expect(names).not.toContain("sort_my_route");
     expect(names).not.toContain("founders_copilot");
     for (const tool of tools) {
@@ -163,7 +163,7 @@ describe("handleMcp — tools/call, corpus-backed tools (bundled sample, no D1 b
 });
 
 describe("handleMcp — tools/call, sort_my_scam_check (bundled sample)", () => {
-  it("returns a real match with the mandatory FCA-register signpost, never a verdict", async () => {
+  it("returns a sample match with the mandatory FCA-register signpost, never a verdict", async () => {
     const { json } = await rpc({
       jsonrpc: "2.0",
       id: 10,
