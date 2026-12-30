@@ -2,7 +2,7 @@
   "id": "sort-my-care",
   "title": "Sort My Care",
   "example": "GP near E8 3GT",
-  "blurb": "Find NHS and public health services near a postcode — GPs, pharmacies, hospitals, dentists.",
+  "blurb": "Find NHS and public health services near a postcode — GPs, hospitals, dentists. Community pharmacies are not listed.",
   "source": "Care Quality Commission",
   "officialLink": { "text": "Search official NHS services", "url": "https://www.nhs.uk/service-search" },
   "freshnessKey": "care",

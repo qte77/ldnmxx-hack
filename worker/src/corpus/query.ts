@@ -134,6 +134,10 @@ async function querySource(
   return rankFrom(source, labels, postcode, origin, n);
 }
 
+// #432: true for every corpus sample, made-up (care, wander) or real but tiny (food hygiene).
+const SAMPLE_NOTICE =
+  "Live records are not available right now. This answer uses a small set of examples, not the nearest real places. Please use the official link instead.";
+
 export interface QueryCorpusInput {
   prompt: string;
   corpus?: string | undefined;
@@ -142,8 +146,9 @@ export interface QueryCorpusInput {
 // The async seam the engine dispatches (workflows.ts `registry.query`). Source selection (W6, ADR
 // 0002): a corpus flagged with a `d1View` AND a bound `ctx.db` reads the D1 store; anything else —
 // and any D1 FAILURE — uses the bundled sample, so tests need no database and a D1 outage degrades
-// to the committed sample instead of a broken stream. An unregistered id is a PROGRAMMING error
-// (the usecase load-guard already rejects authoring typos at startup), so it rejects loudly.
+// to the committed sample instead of a broken stream. A sample answer always says so (#432).
+// An unregistered id is a PROGRAMMING error (the usecase load-guard already rejects authoring typos at
+// startup), so it rejects loudly.
 export async function queryCorpus(
   input: QueryCorpusInput,
   ctx?: QueryCtx,
@@ -166,5 +171,5 @@ export async function queryCorpus(
       console.warn(`corpus "${String(input.corpus)}": D1 source failed, using bundled:`, err);
     }
   }
-  return runOn(bundledSource(def));
+  return { notice: SAMPLE_NOTICE, sampleData: true, ...(await runOn(bundledSource(def))) };
 }

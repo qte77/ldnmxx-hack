@@ -186,8 +186,8 @@ function HelpPanel({ show }: { show: boolean }) {
     <div className="mt-2 p-4 rounded border border-border bg-surface text-text max-w-prose" role="note">
       <p className="font-semibold">What is this?</p>
       <p className="mt-1 text-text-muted">
-        sortmy.london is a free tool that helps you find official London public services — GPs and
-        pharmacies, parks and heritage, food-hygiene ratings, and firm/scam checks. Type what you need and
+        sortmy.london is a free tool that helps you find official London public services — GPs,
+        hospitals and dentists, parks and heritage, food-hygiene ratings, and firm/scam checks. Type what you need and
         a place (a postcode like E8 3GT, or an area like Camden). We show the nearest official records and
         link you to the real page. No account, no cookies, no advice — just signposts to the official source.
       </p>
@@ -374,7 +374,7 @@ function CoverageLine({ count }: { count: string | null }) {
   return (
     <div className="mt-3 max-w-prose">
       <p className="text-text font-semibold">
-        GPs · dentists · pharmacies · food hygiene ratings · parks &amp; heritage · firm checks
+        GPs · hospitals · dentists · food hygiene ratings · parks &amp; heritage · firm checks
       </p>
       <p className="mt-1 text-text-muted">
         {count ? (

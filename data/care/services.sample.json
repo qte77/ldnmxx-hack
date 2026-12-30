@@ -10,16 +10,6 @@
     "lastUpdated": "2026-06-01"
   },
   {
-    "id": "pharmacy-brixton",
-    "name": "Brixton Community Pharmacy",
-    "authority": "NHS England",
-    "why": "Free advice and treatment for minor illnesses without a GP appointment (Pharmacy First).",
-    "officialUrl": "https://www.nhs.uk/nhs-services/pharmacies/",
-    "lat": 51.4613,
-    "lng": -0.1156,
-    "lastUpdated": "2026-06-01"
-  },
-  {
     "id": "walkin-lambeth",
     "name": "Lambeth Walk-in Health Centre",
     "authority": "NHS South East London ICB",
@@ -60,16 +50,6 @@
     "lastUpdated": "2026-06-01"
   },
   {
-    "id": "pharmacy-islington",
-    "name": "Islington Late-Night Pharmacy",
-    "authority": "NHS England",
-    "why": "Free advice and treatment for minor illnesses without a GP appointment (Pharmacy First).",
-    "officialUrl": "https://www.nhs.uk/nhs-services/pharmacies/",
-    "lat": 51.536,
-    "lng": -0.105,
-    "lastUpdated": "2026-05-28"
-  },
-  {
     "id": "gp-hackney",
     "name": "Well Street Group Practice",
     "authority": "NHS North East London ICB",
@@ -78,15 +58,5 @@
     "lat": 51.541,
     "lng": -0.05,
     "lastUpdated": "2026-06-01"
-  },
-  {
-    "id": "pharmacy-dalston",
-    "name": "Dalston Community Pharmacy",
-    "authority": "NHS England",
-    "why": "Free advice and treatment for minor illnesses without a GP appointment (Pharmacy First).",
-    "officialUrl": "https://www.nhs.uk/nhs-services/pharmacies/",
-    "lat": 51.546,
-    "lng": -0.0755,
-    "lastUpdated": "2026-05-28"
   }
 ]

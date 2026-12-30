@@ -2,6 +2,11 @@ import { cardsBatch, appendDisclaimer, type CardSpec } from "../a2ui/cards";
 import type { CorpusQuery } from "./contract";
 import { formatDateLabel } from "../dates";
 
+// Keeps the lines that have something to say, so an absent claim leaves no gap.
+function present(lines: (string | null | undefined)[]): string[] {
+  return lines.filter((line): line is string => Boolean(line));
+}
+
 // Build the A2UI batch for ANY deterministic corpus workflow from its query result. Reuses cardsBatch
 // (one card builder, every workflow) + appendDisclaimer (the "confirm with the official source"
 // caveat, pointed at THIS corpus's curated link). Corpus freshness is shown IN the summary card —
@@ -18,8 +23,8 @@ export function buildCorpusCards(q: CorpusQuery): unknown[] {
     // emptyInvalidHint below already supplies concrete examples to type.
     const empty: CardSpec = {
       key: "empty",
-      title: q.query ? `No sample ${labels.noun}s near ${q.query}` : "Almost — which part of London?",
-      lines: [q.query ? labels.emptyUnknownHint : labels.emptyInvalidHint],
+      title: q.query ? `No ${labels.noun}s found near ${q.query}` : "Almost — which part of London?",
+      lines: q.query ? present([q.notice, labels.emptyUnknownHint, labels.coverageNote]) : [labels.emptyInvalidHint],
     };
     return appendDisclaimer(cardsBatch([empty]), labels.officialLink, labels.attribution);
   }
@@ -41,11 +46,13 @@ export function buildCorpusCards(q: CorpusQuery): unknown[] {
     // 018 P5: a per-workflow glyph on the title; the shared authority (de-duped off every row by
     // query.ts) tagged here as its own line — only when the whole result set truly shares one.
     title: `${labels.glyph} ${String(count)} ${labels.noun}${count > 1 ? "s" : ""} near ${q.query ?? ""}`,
-    lines: [
+    lines: present([
+      q.notice, // #432: first, read before any row
       dateClaim ? `${labels.summaryLine} · ${dateClaim}` : labels.summaryLine,
-      ...(pool ? [pool] : []),
-      ...(q.sharedAuthority ? [q.sharedAuthority] : []),
-    ],
+      pool,
+      q.sharedAuthority,
+      labels.coverageNote,
+    ]),
   };
   // 018 P5: the card TITLE is now the official-source link — drops the separate "[Official page]" row
   // (one destination per card, less clutter). The markdown link renders as an anchor; its text = title.

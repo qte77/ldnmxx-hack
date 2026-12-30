@@ -21,6 +21,7 @@ async function answer(tool: string, prompt: string): Promise<Record<string, unkn
 }
 
 describe("MCP tools on sample data", () => {
+  // Real-data tools: corpus.sampleNotice.test.ts checks both a live answer and the fallback label.
   // Guards the loops below: without this, losing the flag would make them run zero times and pass.
   it("covers the scam check, and only it", () => {
     expect(sample.map((u) => u.id)).toEqual(["sort-my-scam-check"]);
@@ -47,17 +48,10 @@ describe("MCP tools on sample data", () => {
     expect(payload["notice"]).toMatch(/made-up firms.*cannot check a real firm/u);
     expect(Object.keys(payload)[0]).toBe("notice"); // read before any row
   });
-
-  it.each(real)("$id: a use case on real register data carries no sample label", async (u) => {
-    const payload = await answer(toolName(u.id), u.example);
-    expect(payload).not.toHaveProperty("notice");
-    expect(payload).not.toHaveProperty("sampleData");
-  });
 });
 
 describe("the published server card", () => {
-  // Sample tools only: the care entry differs from the endpoint until #424 corrects the app's own text.
-  it.each(sample)("$id: says the same as the endpoint", (u) => {
+  it.each(served)("$id: says the same as the endpoint", (u) => {
     const name = toolName(u.id);
     expect(serverCard.tools.find((t) => t.name === name)).toEqual(mcpTools().find((t) => t.name === name));
   });

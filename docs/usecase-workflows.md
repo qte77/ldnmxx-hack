@@ -75,7 +75,8 @@ POST /api/run?usecase=sort-my-care   (prompt: a postcode, e.g. "SW9 9SL")
 ```
 
 - **Query:** `worker/src/corpus/query.ts` checks and normalises the postcode, then finds the nearest records in the D1
-  store. If D1 is missing, failing or empty, it uses the bundled sample.
+  store. If D1 is missing, failing or empty, it uses the bundled sample,
+  and the answer says so (`notice`, `sampleData`).
 - **Render:** `worker/src/corpus/render.ts` builds a summary card, one card per record, and a disclaimer. Care
   shows the data date and food hygiene the inspection date; Wander shows none. The official link is written by hand in the registry, never generated.
 - **Honesty:** the run reports `DEMO · deterministic`, because no model is involved. The cards signpost; they never

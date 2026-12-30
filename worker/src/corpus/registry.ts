@@ -40,10 +40,10 @@ const corpora: Record<string, CorpusDef> = {
       // Curated + verified, NEVER generated.
       officialLink: { text: "Search official NHS services", url: "https://www.nhs.uk/service-search" },
       emptyInvalidHint: "Try a London postcode like E8 3GT, or a place like Camden or Hackney.",
-      // Coverage honesty (P3): the CQC directory has no community pharmacies — point at the
-      // official NHS search rather than implying nothing exists nearby.
-      emptyUnknownHint:
-        "Nothing found for that postcode. Community pharmacies are not listed here — use the official NHS search below.",
+      emptyUnknownHint: "Nothing found for that postcode.",
+      // Coverage honesty (P3, #424): the CQC directory has no community pharmacies, so a pharmacy
+      // question still lands here but is pointed at the official NHS search.
+      coverageNote: "Community pharmacies are not listed here. Use the official NHS search to find one.",
       // P3 (#182): the licence obligations for the REAL data this corpus serves (CQC directory,
       // OGL). Non-empty is the cron's swap-gate precondition; rendered on the disclaimer card.
       attribution: [
@@ -75,7 +75,7 @@ const corpora: Record<string, CorpusDef> = {
       },
       emptyInvalidHint: "Try a London postcode like E8 3GT, or a place like Camden or Hackney.",
       emptyUnknownHint:
-        "We don't have sample data for that postcode yet — try E8 3GT, SW9 9SL or N1 9GU.",
+        "Nothing found for that postcode — try another one nearby, or search the official list below.",
       // P2 (#182): the licence obligations for the REAL data this corpus serves (data/sources.json
       // redistribute_note — NHLE OGL + OS Open Greenspace OGL). Non-empty is the cron's swap-gate
       // precondition; rendered as caption lines on the disclaimer card.

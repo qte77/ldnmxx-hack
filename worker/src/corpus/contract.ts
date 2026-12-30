@@ -25,6 +25,8 @@ export interface CorpusLabels {
   officialLink: { text: string; url: string };
   emptyInvalidHint: string; // shown when the input was not a valid postcode
   emptyUnknownHint: string; // shown when the postcode is valid but the corpus has nothing for it
+  // #424: what people may expect here that the live data does not hold. Shown with every located answer.
+  coverageNote?: string;
   // P1 (#182): the corpus's licence-obligation strings (data/sources.json redistribute_note),
   // rendered as caption lines on the disclaimer card. Reviewed TS like every label — never
   // data-supplied. Empty for a bundled-sample corpus; the ingest cron REFUSES to swap real data
@@ -55,6 +57,10 @@ export interface CorpusRow {
 // The result threaded from the query stage to the render. `query` is the normalised postcode (or null
 // when the input was not valid); `asOf` is the conservative (oldest) freshness across the shown rows.
 export interface CorpusQuery {
+  // #432: both set only when the live store could not answer and the committed sample did. Same field
+  // names as the MCP label for sample-data usecases (mcp/dispatch.ts), so a client checks one flag.
+  notice?: string;
+  sampleData?: true;
   query: string | null;
   rows: CorpusRow[];
   asOf: string | null;
