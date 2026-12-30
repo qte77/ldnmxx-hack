@@ -56,7 +56,7 @@ function exampleNoteRef(ask: AreaAsk, area: string | null): string | undefined {
 // 020 P4a: min 44x44 hit area (WCAG 2.5.5) so header/chip controls are usable by less-technical /
 // older users and on touch — the flex centering keeps the glyph/label centred in the taller box.
 const CONTROL_CLASS =
-  "min-h-[44px] min-w-[44px] inline-flex items-center justify-center px-3 py-1 rounded border border-border-strong " +
+  "min-h-touch min-w-touch inline-flex items-center justify-center px-3 py-1 rounded border border-border-strong " +
   "text-text-muted hover:border-primary " +
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
@@ -65,7 +65,7 @@ const CONTROL_CLASS =
 // because Tailwind utility precedence is generation-order-based, so chaining `rounded` then `rounded-full`
 // would not reliably win.
 const CHIP_CLASS =
-  "min-h-[44px] inline-flex items-center px-4 py-2 rounded-full border border-border-strong text-text-muted " +
+  "min-h-touch inline-flex items-center px-4 py-2 rounded-full border border-border-strong text-text-muted " +
   "hover:border-primary hover:text-text " +
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
@@ -125,7 +125,7 @@ function Logo() {
       >
         <path d="M20 5v30M13 12l7-7 7 7M13 28l7 7 7-7" />
       </svg>
-      <span className="font-heading text-[20px] lowercase">
+      <span className="font-heading text-wordmark lowercase">
         sortmy<span className="text-primary">.</span>london
       </span>
     </span>
@@ -659,7 +659,7 @@ function BoroughSwitcher({ onGoSettings, area }: { onGoSettings: () => void; are
     <button
       type="button"
       onClick={onGoSettings}
-      className="min-h-[44px] inline-flex items-center gap-1.5 text-sm text-text-muted hover:text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="min-h-touch inline-flex items-center gap-1.5 text-sm text-text-muted hover:text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       <span className="uppercase">{boroughLine}</span>
       <LocationPinIcon />
@@ -715,7 +715,7 @@ function Hero({
           onBlur={() => setInputFocused(false)}
           placeholder={`e.g. ${placeholder}`}
           autoComplete="off"
-          className="min-h-[44px] flex-1 px-3 py-2 rounded border border-border-strong bg-bg text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="min-h-touch flex-1 px-3 py-2 rounded border border-border-strong bg-bg text-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         />
         {isRunning ? (
           <button type="button" onClick={stop} className={`${CONTROL_CLASS} px-4 py-2`}>
