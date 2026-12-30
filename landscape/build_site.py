@@ -51,8 +51,6 @@ STATUS = {
     "round-2": "Idea",
     "round-3": "Idea",
 }
-# Catalogue id -> workflow id, for services renamed since the catalogue was written.
-RENAMED = {"on-it": "sort-my-route"}
 
 
 def label(labels: dict[str, str], key: str | None, entry_id: str) -> str:
@@ -144,7 +142,7 @@ def render(sources: dict, catalog: dict, skills: dict, live_ids: set[str]) -> st
     listed = {skill["id"] for skill in skills["skills"]}
     if listed != live_ids:
         raise ValueError(f"agent-skills index and usecases/ disagree on: {sorted(listed ^ live_ids)}")
-    ideas = [i for i in catalog["usecases"] if RENAMED.get(i["id"], i["id"]) not in live_ids]
+    ideas = [i for i in catalog["usecases"] if i["id"] not in live_ids]
 
     dates = sorted(entry["last_checked"] for entry in entries + ideas)
     topics = sorted({label(CATEGORY, s["category"], s["id"]) for s in entries})
