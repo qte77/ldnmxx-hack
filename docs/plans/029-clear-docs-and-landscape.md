@@ -1,8 +1,8 @@
 ---
 title: "Plan 029 — clear docs and a public London data landscape"
 type: plan
-updated: 2026-12-29
-status: "OPEN — slices 1-5 accepted 2026-12-29"
+updated: 2026-12-30
+status: "DONE — slices 1-5 shipped 2026-12-30"
 refs:
   - docs/architecture.md
   - docs/deploy-cloudflare.md
@@ -16,10 +16,11 @@ refs:
 
 **Goal:** each public surface serves one audience, states each fact once, and matches the code.
 
-**Done:** slice 1 (#423), slice 2 (#425), slice 3 (#427) and slice 4 (#428, live). The site text goes live with the next site deploy.
+**Done:** slice 1 (#423), slice 2 (#425), slice 3 (#427), slice 4 (#428, live) and slice 5 (the data
+refresh). The site text goes live with the next site deploy.
 
-**Next step:** slice 5, accepted on 2026-12-29: recheck every source and use case status at the official sites and
-add licences where the terms are public. Companies House and planning.data.gov.uk stay `conditional` (owner decision).
+**Next step:** none planned. Not reached in the refresh: the NHS service directory and the UK-AIR sensor service, which
+blocked or timed out. Their entries keep the July date.
 
 ## Owner decisions (2026-12-29)
 
