@@ -48,7 +48,7 @@ describe("MCP tools on sample data", () => {
     expect(Object.keys(payload)[0]).toBe("notice"); // read before any row
   });
 
-  it.each(real)("$id: real register data carries no sample label", async (u) => {
+  it.each(real)("$id: a use case on real register data carries no sample label", async (u) => {
     const payload = await answer(toolName(u.id), u.example);
     expect(payload).not.toHaveProperty("notice");
     expect(payload).not.toHaveProperty("sampleData");

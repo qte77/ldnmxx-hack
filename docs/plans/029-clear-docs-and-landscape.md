@@ -27,6 +27,8 @@ add licences where the terms are public. Companies House and planning.data.gov.u
    `data/usecase-catalog.json`, showing licences, gaps and last-checked dates.
 2. **Docs cleanup:** start now. App behaviour and the homepage design stay unchanged.
 3. **Old plans:** redact operator commands only; leave the rest of each plan as it is.
+4. **Data refresh (slice 5):** recheck all sources and use case statuses at the official sites and add licences where
+   the terms are public. Companies House and planning.data.gov.uk stay `conditional`.
 
 ## Who each surface is for
 
