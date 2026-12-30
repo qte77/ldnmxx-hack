@@ -20,7 +20,8 @@ refs:
 refresh). The site text goes live with the next site deploy.
 
 **Next step:** none planned. Not reached in the refresh: the NHS service directory and the UK-AIR sensor service, which
-blocked or timed out. Their entries keep the July date.
+blocked or timed out. Their entries keep the July date, as do the use cases Sort My Say and
+Sort My Warm Hours, which were not rechecked.
 
 ## Owner decisions (2026-12-29)
 
