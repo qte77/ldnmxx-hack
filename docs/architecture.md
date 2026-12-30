@@ -24,7 +24,7 @@ registry entries and a JSON file; an unregistered corpus id is rejected at start
 [Use-case workflows](usecase-workflows.md) has the steps.
 
 - **Store:** a corpus with a `d1View` reads Cloudflare D1 ([ADR 0002](adr/0002-real-data-store.md)). It falls back to
-  the bundled sample when D1 is unbound, failing or not yet filled.
+  the bundled sample when D1 is unbound, failing or not yet filled; the answer then says so.
 - **Licences:** a person checks each licence before a source is added (`redistribute_ok` in `data/sources.json`). The
   code does not read that field; the daily swap checks only that attribution text exists, not the licence itself.
 - **Bounded reads:** the query reads a box around the visitor using a `(lat, lng)` index, and widens the box when it
@@ -109,5 +109,5 @@ uses their own key, the stage plays its fixed events.
 `POST /api/mcp` is a route on the same Worker ([ADR 0007](adr/0007-mcp-server-deterministic-tools.md)): JSON-RPC 2.0
 (`initialize`, `tools/list`, `tools/call`), its own rate limiter, and open CORS. It offers the four civic workflows as
 tools: `sort_my_care`, `sort_my_wander`, `sort_my_scam_check` and `sort_my_food_hygiene`. No tool calls a model. The
-scam check runs on made-up firms, and its description and every answer (`notice`, `sampleData`) say so. The server
-card is a static file at `/.well-known/mcp/server-card.json`.
+scam check runs on made-up firms, and its description and every answer (`notice`, `sampleData`) say so. The other three
+add the same two fields only when live records are unavailable and the sample answers. The server card is a static file at `/.well-known/mcp/server-card.json`.

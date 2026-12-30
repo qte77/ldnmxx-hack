@@ -207,13 +207,13 @@ describe("queryCorpus over a D1 source (care carries a d1View)", () => {
     expect(q.rows.map((r) => r.id)).toEqual(["d1-near"]);
   });
 
-  it("care registry carries the CQC attribution + coverage-honest empty hint (P3 #182)", () => {
+  it("care registry carries the CQC attribution + coverage note (P3 #182)", () => {
     const labels = getCorpus("care")?.labels;
     const joined = (labels?.attribution ?? []).join(" ");
     expect(joined).toContain("CQC information");
     expect(joined).toContain("Open Government Licence");
     // Coverage honesty: the CQC directory has no community pharmacies — say so where it matters.
-    expect(labels?.emptyUnknownHint).toContain("pharmac");
+    expect(labels?.coverageNote).toContain("pharmac");
   });
 });
 

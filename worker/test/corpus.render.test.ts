@@ -166,7 +166,7 @@ describe("buildCorpusCards", () => {
     const batch = buildCorpusCards({ query: "N1 9GU", rows: [], asOf: null, labels }) as Batch[];
     assertSelfContained(batch);
     const json = JSON.stringify(batch);
-    expect(json).toContain("No sample services near N1 9GU");
+    expect(json).toContain("No services found near N1 9GU");
     expect(json).toContain("We don't have sample data for that postcode yet");
   });
 

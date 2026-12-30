@@ -55,6 +55,9 @@
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
 
   --radius-card: 14px;
+  /* Fixed px on purpose: the root font size is scaled down, so rem steps would shrink the touch target. */
+  --spacing-touch: 44px;
+  --text-wordmark: 20px;
 
   /* New scale for the app-shell/Home/Settings/sheet screens (arc 024) — fractional values copied
    * verbatim from the Claude Design "Classical" system (do not round to a 4/8px grid). Shadows are
