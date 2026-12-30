@@ -12,8 +12,8 @@ file per arc.
 
 | # | Plan | State |
 |---|---|---|
-| 029 | [Clear docs and a public London data landscape](029-clear-docs-and-landscape.md) | open — docs cleanup and landscape page shipped; the data refresh waits for the owner |
-| 028 | [Council tax support guide](028-council-tax-support-guide.md) | open — guide for 33 boroughs accepted, not started; answer-key trial found 12 examples, 3 for an adopted 2026-27 scheme, none complete |
+| 029 | [Clear docs and a public London data landscape](029-clear-docs-and-landscape.md) | open — docs cleanup and landscape page shipped; the data refresh is accepted |
+| 028 | [Council tax support guide](028-council-tax-support-guide.md) | open — guide for 33 boroughs accepted, not started; answer key stopped after its trial (12 examples, none complete) |
 | 027 | [Maintenance backlog](027-maintenance-backlog.md) | open — rows 1-3 done; row 4 (jsx-a11y) waits on an upstream release |
 | 026 | [Design parity completion](026-design-parity-completion.md) | closed — shipped + deployed (v2.1.0) |
 | 025 | [Agent-native MCP surface](025-agent-native-mcp-surface.md) | closed — shipped + deployed (v2.1.0) |
