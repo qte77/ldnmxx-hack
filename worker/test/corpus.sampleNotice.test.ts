@@ -5,7 +5,7 @@ import { queryCorpus } from "../src/corpus/query";
 import { buildCorpusCards } from "../src/corpus/render";
 import { handleMcp } from "../src/mcp/dispatch";
 
-const NOTICE = /live records are not available.*not the nearest real places/iu;
+const NOTICE = /live records are not available.*small set of examples.*do not rely on them/iu;
 const row = {
   id: "live-1", name: "Live Place", authority: "Register", why: "listed", officialUrl: "https://example.org/1",
   lastUpdated: "2026-12-01", lat: 51.5, lng: -0.1,
@@ -71,7 +71,22 @@ describe.each(CORPORA)("$corpus: sample notice", ({ corpus, tool }) => {
   });
 });
 
+// The sample knows about ten postcodes, so in an outage most real ones miss: that is not "none nearby".
+it.each(CORPORA)("$corpus: a failed read never claims that nothing is nearby", async ({ corpus }) => {
+  const q = await queryCorpus({ prompt: "SW1A 1AA", corpus }, { db: db({ fail: true }) });
+  expect(q.rows).toEqual([]);
+  const card = JSON.stringify(buildCorpusCards(q));
+  expect(card).toContain("Could not check near SW1A 1AA");
+  expect(card).not.toMatch(/nothing found|no \w+ found/iu);
+});
+
 describe("care: pharmacy question", () => {
+  it("says so even before a location is given", async () => {
+    const q = await queryCorpus({ prompt: "where is a pharmacy", corpus: "care" }, { db: db({}) });
+    expect(q.query).toBeNull();
+    expect(JSON.stringify(buildCorpusCards(q))).toContain("Community pharmacies are not listed");
+  });
+
   it.each([
     { kind: "live, services nearby", opts: {} },
     { kind: "live, nothing found", opts: { unknownPostcode: true } },

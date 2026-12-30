@@ -7,6 +7,22 @@ function present(lines: (string | null | undefined)[]): string[] {
   return lines.filter((line): line is string => Boolean(line));
 }
 
+function emptyCard({ query, notice, labels }: CorpusQuery): CardSpec {
+  const card = (title: string, hint: string | undefined): CardSpec => ({
+    key: "empty",
+    title,
+    lines: present([hint, labels.coverageNote]),
+  });
+  // 021 P4: when the ask routed correctly but carried no location ("where can I take my kids this
+  // weekend"), this card is the visitor's FIRST impression. Word it as one step short of an answer —
+  // we understood the ask, we just need the where — rather than as a form error. The per-corpus
+  // emptyInvalidHint already supplies concrete examples to type.
+  if (query === null) return card("Almost — which part of London?", labels.emptyInvalidHint);
+  // #432: a miss in the tiny sample says nothing about the area, so never claim that none are nearby.
+  if (notice) return card(`Could not check near ${query}`, notice);
+  return card(`No ${labels.noun}s found near ${query}`, labels.emptyUnknownHint);
+}
+
 // Build the A2UI batch for ANY deterministic corpus workflow from its query result. Reuses cardsBatch
 // (one card builder, every workflow) + appendDisclaimer (the "confirm with the official source"
 // caveat, pointed at THIS corpus's curated link). Corpus freshness is shown IN the summary card —
@@ -17,16 +33,7 @@ function present(lines: (string | null | undefined)[]): string[] {
 export function buildCorpusCards(q: CorpusQuery): unknown[] {
   const { labels } = q;
   if (q.rows.length === 0) {
-    // 021 P4: when the ask routed correctly but carried no location ("where can I take my kids this
-    // weekend"), this card is the visitor's FIRST impression. Word it as one step short of an answer —
-    // we understood the ask, we just need the where — rather than as a form error. The per-corpus
-    // emptyInvalidHint below already supplies concrete examples to type.
-    const empty: CardSpec = {
-      key: "empty",
-      title: q.query ? `No ${labels.noun}s found near ${q.query}` : "Almost — which part of London?",
-      lines: q.query ? present([q.notice, labels.emptyUnknownHint, labels.coverageNote]) : [labels.emptyInvalidHint],
-    };
-    return appendDisclaimer(cardsBatch([empty]), labels.officialLink, labels.attribution);
+    return appendDisclaimer(cardsBatch([emptyCard(q)]), labels.officialLink, labels.attribution);
   }
   const count = q.rows.length;
   // P3 (#225): word the date claim per THIS corpus's date semantics (a genuine freshness date vs a

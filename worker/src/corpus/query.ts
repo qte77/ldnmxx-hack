@@ -136,7 +136,7 @@ async function querySource(
 
 // #432: true for every corpus sample, made-up (care, wander) or real but tiny (food hygiene).
 const SAMPLE_NOTICE =
-  "Live records are not available right now. This answer uses a small set of examples, not the nearest real places. Please use the official link instead.";
+  "Live records are not available right now. Any places shown come from a small set of examples, so do not rely on them. Please use the official link instead.";
 
 export interface QueryCorpusInput {
   prompt: string;
