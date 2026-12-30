@@ -109,4 +109,5 @@ uses their own key, the stage plays its fixed events.
 `POST /api/mcp` is a route on the same Worker ([ADR 0007](adr/0007-mcp-server-deterministic-tools.md)): JSON-RPC 2.0
 (`initialize`, `tools/list`, `tools/call`), its own rate limiter, and open CORS. It offers the four civic workflows as
 tools: `sort_my_care`, `sort_my_wander`, `sort_my_scam_check` and `sort_my_food_hygiene`. No tool calls a model. The
-server card is a static file at `/.well-known/mcp/server-card.json`.
+scam check runs on made-up firms, and its description and every answer (`notice`, `sampleData`) say so. The server
+card is a static file at `/.well-known/mcp/server-card.json`.

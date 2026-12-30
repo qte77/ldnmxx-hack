@@ -1,8 +1,8 @@
-// The MCP tool catalog (ADR 0007): one tool per real, deterministic, corpus/scam-backed usecase.
+// The MCP tool catalog (ADR 0007): one tool per deterministic, corpus/scam-backed usecase.
 // The filter is mechanical, not hand-listed — `keywords.length > 0` is the same "auto-routable"
 // predicate `shared/usecaseCatalog.ts`'s `routableUsecases()` and `ui/src/screens/Home.tsx`'s
-// `ROUTABLE` const already use, which happens to be exactly the "real, not-demo" set too:
-// sort-my-route / founders-copilot carry no keywords and never appear here.
+// `ROUTABLE` const already use: sort-my-route / founders-copilot carry no keywords and never appear here.
+// A usecase marked `sampleData` is served only with a label (`sampleNotice` below).
 import { usecaseCatalog } from "../usecases";
 
 export interface McpToolInputSchema {
@@ -25,8 +25,21 @@ const PROMPT_HINTS: Record<string, string> = {
   "sort-my-care": "A UK postcode or London place name (e.g. 'SW9 9SL' or 'Camden') to find nearby NHS/care services.",
   "sort-my-wander": "A UK postcode or London place name to find nearby parks, green spaces, and heritage sites.",
   "sort-my-food-hygiene": "A UK postcode or London place name to find nearby food hygiene ratings.",
-  "sort-my-scam-check": "A firm name, FCA reference number (FRN), or Companies House number to check against the FCA register.",
+  "sort-my-scam-check": "A firm name, FCA reference number (FRN), or Companies House number to look up in the made-up sample.",
 };
+
+// #426: what a client is told when the records are made up, both as the tool description and as the
+// `notice` in every answer. The app shows its own label, so the usecase's `blurb` stays as it is.
+const SAMPLE_NOTICES: Record<string, string> = {
+  "sort-my-scam-check":
+    "Demo on made-up firms: shows how a check against the FCA register could work. It cannot check a real firm; use the official FCA register.",
+};
+
+// Undefined for real data. A sample usecase without its own wording still gets a label, never none.
+export function sampleNotice(usecase: { id: string; sampleData?: boolean }): string | undefined {
+  if (usecase.sampleData !== true) return undefined;
+  return SAMPLE_NOTICES[usecase.id] ?? "Demo on made-up data. Do not use the answers as facts.";
+}
 
 // Tool names are snake_case, mechanically derived from the usecase id (no hand-maintained id list).
 export function toolName(id: string): string {
@@ -42,7 +55,7 @@ export function mcpTools(): McpTool[] {
     .filter((u) => u.keywords.length > 0)
     .map((u) => ({
       name: toolName(u.id),
-      description: u.blurb,
+      description: sampleNotice(u) ?? u.blurb,
       inputSchema: {
         type: "object",
         properties: {

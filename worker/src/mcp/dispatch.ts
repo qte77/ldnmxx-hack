@@ -6,7 +6,7 @@ import { queryCorpus } from "../corpus/query";
 import { queryScam } from "../scam/query";
 import { getUsecase } from "../usecases";
 import type { Env } from "../worker";
-import { mcpTools, usecaseIdForTool } from "./tools";
+import { mcpTools, sampleNotice, usecaseIdForTool } from "./tools";
 
 const SERVER_INFO = { name: "sortmy-london-mcp", version: "1.0.0" } as const;
 const PROTOCOL_VERSION = "2026-06-18";
@@ -38,7 +38,7 @@ function textResult(text: string, isError = false): ToolResult {
 
 // Dispatch a tool call to the SAME deterministic query fn workflows.ts's `registry.query` runs for
 // the equivalent usecase stage — an MCP tool answers with exactly the data the SPA would render, no
-// second query path. `getUsecase` + its stage's `exec`/`corpus` are the single source of truth for
+// second query path. Only a sample-data usecase gets something extra: a label in front (#426). `getUsecase` + its stage's `exec`/`corpus` are the single source of truth for
 // which query fn + corpus id a tool wraps (never a second, hand-maintained mapping).
 async function callTool(name: string, args: Record<string, unknown>, env: Env): Promise<ToolResult> {
   const id = usecaseIdForTool(name);
@@ -49,12 +49,12 @@ async function callTool(name: string, args: Record<string, unknown>, env: Env): 
   const prompt = typeof args["prompt"] === "string" ? args["prompt"] : "";
   if (prompt.length === 0) return textResult("`prompt` is required.", true);
 
-  if (stage.exec === "query_scam") {
-    const result = await queryScam({ prompt });
-    return textResult(JSON.stringify(result));
-  }
-  const result = await queryCorpus({ prompt, corpus: stage.corpus }, { db: env.DB });
-  return textResult(JSON.stringify(result));
+  const result =
+    stage.exec === "query_scam"
+      ? await queryScam({ prompt })
+      : await queryCorpus({ prompt, corpus: stage.corpus }, { db: env.DB });
+  const notice = sampleNotice(def);
+  return textResult(JSON.stringify(notice === undefined ? result : { notice, sampleData: true, ...result }));
 }
 
 interface JsonRpcRequestBody {

@@ -102,6 +102,9 @@ All notable changes are documented here (keep-a-changelog; hand-curated).
 
 ### Fixed
 
+- MCP `sort_my_scam_check` (#426): the tool description and every answer now say the firms are made up and that it cannot
+  check a real firm. Answers carry `notice` and `sampleData: true`. Before this, an agent could take a sample row for a
+  real FCA register check. Any future use case marked `sampleData` gets a label too, and a test checks it.
 - `tests/e2e/ui_sweep.py`: the live sweep waits until 4 s have passed since its previous ask. All
   configs together send 33 asks from one address and the Worker allows 20 per 60 s, so fast runs got
   HTTP 429 on a typed flow and failed. The limit itself is unchanged.

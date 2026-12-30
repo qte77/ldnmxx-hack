@@ -130,6 +130,19 @@ describe("POST /api/mcp — real HTTP against a real wrangler dev process", () =
     expect(payload.rows[0]).toHaveProperty("officialUrl");
   });
 
+  it("tools/call sort_my_scam_check says its firms are made up (#426)", async () => {
+    const response = await rpc({
+      jsonrpc: "2.0",
+      id: 4,
+      method: "tools/call",
+      params: { name: "sort_my_scam_check", arguments: { prompt: "Thames Capital Partners" } },
+    });
+    const body: JsonRpcResponseBody = await response.json();
+    const payload = JSON.parse(body.result?.content?.[0]?.text ?? "{}") as { notice?: string; sampleData?: boolean };
+    expect(payload.sampleData).toBe(true);
+    expect(payload.notice).toMatch(/cannot check a real firm/u);
+  });
+
   it("preflights OPTIONS with a real 204 + CORS methods header", async () => {
     const response = await fetch(BASE_URL, { method: "OPTIONS" });
     expect(response.status).toBe(204);
