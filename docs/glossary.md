@@ -26,8 +26,8 @@ flag corrections in a PR.
 | Abbrev | Expands to | In this repo | Related |
 |---|---|---|---|
 | NHS | National Health Service | Sort My Care links to its official service search. | ODS, DoS, TRUD, CQC, GP |
-| ODS | Organisation Data Service | The **storable** NHS org directory (OGL bulk via TRUD) — a possible extra Care source, not used yet. | NHS, TRUD, DoS, OGL |
-| DoS | Directory of Services | NHS live referral directory; its API forbids caching → not storable (use ODS). | NHS, ODS, AUP |
+| ODS | Organisation Data Service | A downloadable NHS organisation directory: a possible extra Care source, not used yet. The licence of its current download service is not confirmed. | NHS, TRUD, DoS, OGL |
+| DoS | Directory of Services | NHS live referral directory; its API forbids caching → not storable. | NHS, ODS, AUP |
 | TRUD | Technology Reference data Update Distribution | NHS bulk-data distribution platform (account + per-item licence acceptance). | ODS, NHS |
 | CQC | Care Quality Commission | Sort My Care's data: the directory CSV (OGL, no key). Ratings are not shown. | NHS, OGL |
 | FCA | Financial Conduct Authority | Financial-firm register for Sort My Scam — link-only (proprietary terms). | FRN, RES, ToU |

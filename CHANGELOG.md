@@ -26,6 +26,9 @@ All notable changes are documented here (keep-a-changelog; hand-curated).
 
 ### Changed
 
+- `data/sources.json` and `data/usecase-catalog.json` rechecked at the official sites on 29 December 2026. Many sources
+  now show their licence, moved links and access rules are corrected, and the text no longer uses internal shorthand.
+  Two sources could not be reached and keep their July date: the NHS service directory and the UK-AIR sensor service.
 - `data/sources.json`: `redistribute_ok` for Companies House and planning.data.gov.uk is now `conditional`, not `yes`.
   Their own notes say the licence is disputed (Companies House) or differs per dataset (planning.data.gov.uk).
 - `README.md`, `AGENTS.md`, `docs/architecture.md`, `docs/UserStory.md`, `docs/usecase-workflows.md`,
